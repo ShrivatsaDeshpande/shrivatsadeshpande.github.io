@@ -73,6 +73,8 @@ body.started:not(.moving) #hint{opacity:.9}
 #labels .pl span{color:var(--c)}
 .credit{margin-top:22px;font:400 10.5px/1.6 var(--sans);color:var(--faint)}
 #labels .pl.flip{flex-direction:row-reverse}
+#labels .pl em{font-style:normal}
+@media (max-width:600px){#labels .pl em{display:none}}
 @media (pointer:fine){body,button,a{cursor:none}}
 
 /* top bar */
@@ -232,6 +234,40 @@ body.started #hud{opacity:1}
   .rows > div{grid-template-columns:1fr}
   .stats{--n:2 !important}
 }
+/* touch / phone: no live backdrop blur over the 3D scene (it re-blurs every frame), lighter text entrances */
+@media (pointer:coarse), (max-width:860px){
+  .chip,.stats div,.proj,.uplink a,#next,#tip{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .chip,#next{background:rgba(6,8,16,.8)}
+  .stats div,.proj,.uplink a{background:rgba(10,13,24,.72)}
+  #p-inner > *,#panel.hide #p-inner > *{filter:none!important}
+  #panel.show #p-inner > *{transition:opacity .7s var(--ease) calc(var(--i)*45ms + 60ms),transform .8s var(--ease) calc(var(--i)*45ms + 60ms)}
+}
+.m-touch{display:none}.touch .m-touch{display:inline}.touch .m-desk{display:none}
+#panel,.scrim{transition:opacity .45s var(--ease)}
+.touch.inspecting #panel,.touch.inspecting .scrim{opacity:.1}
+.touch #tip{left:14px;right:14px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none;min-width:0;transform:none!important;background:rgba(6,9,19,.94)}
+.touch #hint{display:flex!important;top:calc(60px + env(safe-area-inset-top));left:16px;transform:none;font-size:8.5px;gap:8px;white-space:nowrap}
+.touch body.started:not(.moving) #hint{opacity:.7}
+.touch.used #hint{display:none!important}
+@media (max-width:860px){
+  .top{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+  #panel{bottom:calc(84px + env(safe-area-inset-bottom));max-height:47vh;max-height:47dvh}
+  #hud{top:calc(60px + env(safe-area-inset-top));bottom:auto!important}
+  #hud .loc{display:none}
+  .stats{--n:3 !important;gap:6px;margin:12px 0 4px}
+  .stats div{padding:11px 10px;border-radius:12px}
+  .stats b{font-size:24px}.stats b.sm{font-size:18px}
+  .stats span{font-size:8px;margin-top:6px;letter-spacing:.05em}
+  .kicker{margin-bottom:12px;font-size:9.5px}
+  #p-inner{padding-right:4px}
+  .title{font-size:36px;margin-bottom:14px}
+  .c p{font-size:14px;line-height:1.6}
+  .c .lead{font-size:15.5px}
+  #nav{bottom:calc(20px + env(safe-area-inset-bottom))}
+  .gate-box h1{font-size:34px}
+  .gate-box p{font-size:14px}
+  .gate-actions .btn{padding:15px 18px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -316,7 +352,7 @@ const CH = [
   <p class="lead">Every mission has a launch site. Mine was Pune, India, at <strong>The Bishop's School</strong>.</p>
   <p>That is where I started asking how things work, and soon after, how they break.</p>
   <div class="stats" style="--n:2"><div><b class="sm">18.52° N</b><span>Latitude</span></div><div><b class="sm">73.86° E</b><span>Longitude</span></div></div>
-  <p class="note">Drag the globe to look around, and hover over the glowing pins.</p>`},
+  <p class="note"><span class="m-desk">Drag the globe to look around, and hover over the glowing pins.</span><span class="m-touch">Swipe sideways to turn the globe, and tap the glowing pins.</span></p>`},
 { id:'vit', rail:'VIT Bhopal', scene:'orbit', st:'vit', loc:'Bhopal, India · 23.26° N 77.41° E', mood:'home', accent:'#7fdfff', fx:{ pins:1, route:1 },
   html:`<p class="kicker">Waypoint 02 · Bhopal, India</p>
   <h2 class="title">Learning to build, <em>then to break.</em></h2>
@@ -465,6 +501,11 @@ const EASE = { io:smoother, in:t => 2*t*t - t*t*t, out:t => { const u = 1 - t; r
 const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
+// phones & tablets: lighter scene, cheaper post-processing, touch controls
+const TOUCH = matchMedia('(pointer: coarse)').matches && !finePointer;
+const MOBILE = TOUCH && Math.min(screen.width, screen.height) < 1000;
+const DENS = MOBILE ? .4 : 1;                       // particle density
+if (TOUCH){ document.documentElement.classList.add('touch'); document.getElementById('hint').innerHTML = 'Tap to inspect <i></i> Swipe up for next'; }
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 
 /* =====================================================================
@@ -633,7 +674,7 @@ const audio = new SpaceAudio();
    ===================================================================== */
 const canvas = $('#scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
-const PR = Math.min(devicePixelRatio, 2);
+const PR = Math.min(devicePixelRatio, MOBILE ? 1.5 : 2);
 renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -672,6 +713,7 @@ function pointsGeo(pos, col, size){
 
 /* ---------- galaxies ---------- */
 function galaxy({ count=60000, R=600, arms=2, spin=1.2, scatter=.32, thick=.05, core='#ffe2b0', arm='#86a8ff', bar=0, type='spiral', hii=.04, bright=.55 }){
+  count = Math.round(count*DENS);
   const pos = new Float32Array(count*3), col = new Float32Array(count*3), size = new Float32Array(count);
   const cC = new THREE.Color(core), cA = new THREE.Color(arm), cH = new THREE.Color('#ff5f9e'), cD = new THREE.Color('#9b7a5a'), white = new THREE.Color('#fff6e8'), c = new THREE.Color();
   for (let i=0; i<count; i++){
@@ -721,6 +763,7 @@ function galaxy({ count=60000, R=600, arms=2, spin=1.2, scatter=.32, thick=.05, 
 
 /* ---------- deep field + stars ---------- */
 function deepField(n){
+  n = Math.round(n*Math.min(1, DENS*1.5));
   const pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n), rot = new Float32Array(n), ecc = new Float32Array(n);
   const pal = ['#ffd9a8','#ffe9cf','#bcd0ff','#ffc7a8','#d9c7ff','#ffffff'].map(h => new THREE.Color(h));
   for (let i=0;i<n;i++){
@@ -741,6 +784,7 @@ function deepField(n){
   }));
 }
 function starField(n, rMin, rMax, sizeMul = 1){
+  n = Math.round(n*DENS);
   const pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n), ph = new Float32Array(n);
   const pal = ['#ffffff','#ffffff','#fff4e8','#cfdcff','#ffd2a1','#aac4ff'].map(h => new THREE.Color(h));
   for (let i=0;i<n;i++){
@@ -811,7 +855,7 @@ function photoStars(img, d, width, h){
   const cw = 320, ch = Math.round(cw/d.aspect), c = document.createElement('canvas'); c.width = cw; c.height = ch;
   const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, cw, ch);
   let px; try { px = ctx.getImageData(0, 0, cw, ch).data; } catch (e) { return new THREE.Group(); }
-  const n = d.n, pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n);
+  const n = Math.round(d.n*DENS), pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n);
   let k = 0;
   for (let tries = 0; k < n && tries < n*60; tries++){
     const x = Math.random()*cw | 0, y = Math.random()*ch | 0, i = (y*cw + x)*4;
@@ -935,7 +979,7 @@ const sunCore = sprite('#ffffff', 40, 1); sunCore.position.copy(sunSpr.position)
 const sunHalo = sprite('#ffb878', 900, .12, SOFT); sunHalo.position.copy(sunSpr.position); orbit.add(sunHalo);
 
 // Milky Way band across the sky
-(() => { const n = 60000, pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n);
+(() => { const n = Math.round(60000*DENS), pos = new Float32Array(n*3), col = new Float32Array(n*3), size = new Float32Array(n);
   const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.05, .3, .5)); const p = V(0,0,0), cc = new THREE.Color();
   for (let i=0;i<n;i++){ const th = Math.random()*Math.PI*2, dd = ((th + Math.PI) % (Math.PI*2)) - Math.PI, core = Math.exp(-dd*dd*.6);
     const lat = gauss()*.5*(.06 + core*.1); p.set(Math.cos(th)*Math.cos(lat), Math.sin(lat), Math.sin(th)*Math.cos(lat)).multiplyScalar(1500).applyQuaternion(tilt);
@@ -1100,7 +1144,7 @@ function population(n, rMin, rMax, colorFn, sizeFn, speedMul){
   });
   const p = new THREE.Points(g, m); p.frustumCulled = false; return p;
 }
-const debris = population(9000, 1.05, 1.32, c => c.setHSL(.08 + Math.random()*.06, .25, .45 + Math.random()*.35), () => .6 + Math.random()*1.1, .12);
+const debris = population(Math.round(9000*Math.min(1, DENS*1.5)), 1.05, 1.32, c => c.setHSL(.08 + Math.random()*.06, .25, .45 + Math.random()*.35), () => .6 + Math.random()*1.1, .12);
 const activeSats = population(500, 1.06, 1.3, c => c.setRGB(.5, .85, 1.3), () => 1.6 + Math.random(), .12);
 const geoRing = population(700, 2.05, 2.12, c => c.setHSL(.1, .3, .6), () => .9, .02);
 orbit.add(debris, activeSats, geoRing);
@@ -1261,10 +1305,10 @@ const STATIONS = {
   mw:{ pos:gw('mw').clone().add(V(-200, 1200, 1700)), look:gw('mw'), drift:0 },
   mwDive:{ pos:gw('mw').clone().add(V(420, 30, 360)), look:gw('mw').clone().add(V(900, 0, 900)), drift:0 },
   orbitFar:{ pos:V(4, 6, 60), look:ORIGIN, drift:0 },
-  roots:{ pos:geo(4, 62, 2.9), look:geo(19, 76, .5), drift:.02 },
-  vit:{ pos:geo(10, 86, 2.45), look:geo(21, 78, .6), drift:.02 },
-  bristol:{ pos:geo(28, 26, 3.25), look:geo(36, 22, .3), drift:.03 },
-  home:{ pos:V(1.1, 1.05, 3.3), look:V(.15, .1, 0), drift:.04 },
+  roots:{ pos:geo(4, 62, 2.9), look:geo(19, 76, .5), drift:.02, globe:1 },
+  vit:{ pos:geo(10, 86, 2.45), look:geo(21, 78, .6), drift:.02, globe:1 },
+  bristol:{ pos:geo(28, 26, 3.25), look:geo(36, 22, .3), drift:.03, globe:1 },
+  home:{ pos:V(1.1, 1.05, 3.3), look:V(.15, .1, 0), drift:.04, globe:1 },
   d1:{ pos:at(SAT_POS, .05, .12, .035), look:at(SAT_POS, -.01, -.02, 0), drift:.004 },
   d2:{ pos:at(ORIGIN, 2.6, 1.4, .6), look:at(ORIGIN, .6, -.35, 0), drift:.03 },
   d3:{ pos:at(SAT_POS, .42, .48, .1), look:at(SAT_POS, -.08, -.1, 0), drift:.01 },
@@ -1299,10 +1343,10 @@ function fireSnap(){
   snapEl.style.transition = 'none'; snapEl.style.opacity = '1'; snapEl.style.transform = 'scale(1)'; snapEl.style.filter = 'blur(0px)';
   void snapEl.offsetWidth;
   snapEl.style.transition = 'opacity 1.25s cubic-bezier(.4,0,.2,1), transform 1.4s cubic-bezier(.25,.1,.2,1), filter 1.3s ease-out';
-  snapEl.style.opacity = '0'; snapEl.style.transform = 'scale(2.2)'; snapEl.style.filter = 'blur(14px) brightness(1.4)';
+  snapEl.style.opacity = '0'; snapEl.style.transform = 'scale(2.2)'; snapEl.style.filter = MOBILE ? 'blur(6px) brightness(1.3)' : 'blur(14px) brightness(1.4)';
 }
 function fly(st, dur, {warp:wp = 0, arc = 0, sphere = false, lift = 0, ease:ez = 'io', shape = 'arc'} = {}){
-  return new Promise(res => { travel = { p0:rig.pos.clone(), l0:rig.look.clone(), p1:st.pos.clone(), l1:st.look.clone(), t:0, dur, warp:wp, arc, res, drift:st.drift, sphere, lift, ez, shape,
+  return new Promise(res => { travel = { p0:rig.pos.clone(), l0:rig.look.clone(), p1:st.pos.clone().multiplyScalar(W < H*.9 && st.globe ? 1.25 : 1), l1:st.look.clone(), t:0, dur, warp:wp, arc, res, drift:st.drift, sphere, lift, ez, shape,
     q:new THREE.Quaternion().setFromUnitVectors(rig.pos.clone().normalize(), st.pos.clone().normalize()) }; });
 }
 function setScene(name){
@@ -1449,9 +1493,29 @@ addEventListener('wheel', e => {
   wheelLock = performance.now() + 1400;
   e.deltaY > 0 ? next() : prev();
 }, { passive:true });
-let ty0 = null;
-canvas.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive:true });
-canvas.addEventListener('touchend', e => { if (ty0 == null) return; const dy = ty0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 60) (dy > 0 ? next() : prev()); ty0 = null; });
+// touch: drag sideways to look around, swipe up/down for next/previous, tap to inspect, tap again to travel
+let tp = null, tapKey = null, tipTimer = 0;
+function touchMove(e){
+  if (!tp || e.pointerId !== tp.id) return;
+  const dx = e.clientX - tp.x0, dy = e.clientY - tp.y0;
+  if (!tp.mode && Math.hypot(dx, dy) > 12) tp.mode = Math.abs(dx) > Math.abs(dy)*.8 ? 'look' : 'swipe';
+  if (tp.mode === 'look'){ const mx = e.clientX - tp.lx, my = e.clientY - tp.ly;
+    view.vy = -mx*.006; view.vp = -my*.004; view.yaw += view.vy; view.pitch = clamp(view.pitch + view.vp, -1.2, 1.2); ptr.on = false; }
+  tp.lx = e.clientX; tp.ly = e.clientY;
+}
+function touchEnd(e){
+  if (!tp || e.pointerId !== tp.id) return; const t = tp; tp = null;
+  if (t.mode || Math.abs(e.clientY - t.y0) < 12) setTimeout(() => document.documentElement.classList.add('used'), 4000);
+  const dy = e.clientY - t.y0;
+  if (t.mode === 'swipe'){ if (Math.abs(dy) > 50 && !busy){ ptr.on = false; dy < 0 ? next() : prev(); } return; }
+  if (t.mode) return;
+  ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
+  const h = pick(); clearTimeout(tipTimer);
+  if (h?.go && tapKey === h.key && !busy){ tapKey = null; ptr.on = false; audio.on && audio.click(); go(IDX[h.go]); return; }
+  tapKey = h?.key || null;
+  if (!h){ ptr.on = false; return; }
+  tipTimer = setTimeout(() => { ptr.on = false; tapKey = null; }, 6000);
+}
 
 // sound toggle
 const sBtn = $('#btn-sound');
@@ -1468,7 +1532,7 @@ addEventListener('pointermove', e => { cp.x = e.clientX; cp.y = e.clientY; mouse
 
 /* ---------- hover to inspect, drag to explore, click to travel ---------- */
 const tip = $('#tip'), labelsEl = $('#labels');
-labelsEl.innerHTML = Object.entries(PLACES).map(([k, p]) => `<div class="pl" data-k="${k}" style="--c:${p.color}"><span>●</span>${p.label}</div>`).join('');
+labelsEl.innerHTML = Object.entries(PLACES).map(([k, p]) => `<div class="pl" data-k="${k}" style="--c:${p.color}"><span>●</span>${p.label.replace(/ · (.*)$/, '<em> · $1</em>')}</div>`).join('');
 for (const k in PLACES) PLACES[k].el = labelsEl.querySelector(`[data-k="${k}"]`);
 const ptr = { x:-1, y:-1, on:false, down:false, lx:0, ly:0, moved:0 };
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -1500,7 +1564,7 @@ function pick(){
   if (ptr.down) return hover;
   if (active === cosmos){
     let best = null, bd = Infinity;
-    for (const h of COSMOS_HOT){ const s = screenOf(h.o.position, h.r); if (!s) continue; const d = Math.hypot(s.x - ptr.x, s.y - ptr.y); if (d < Math.max(s.r, 34) && d < bd){ bd = d; best = h; } }
+    for (const h of COSMOS_HOT){ const s = screenOf(h.o.position, h.r); if (!s) continue; const d = Math.hypot(s.x - ptr.x, s.y - ptr.y); if (d < Math.max(s.r, TOUCH ? 52 : 34) && d < bd){ bd = d; best = h; } }
     return best && { key:best.title, k:best.k, title:best.title, note:best.note, go:CH[cur]?.id === best.go ? null : best.go, cosmos:best };
   }
   ndc.set(ptr.x/W*2 - 1, -(ptr.y/H*2 - 1)); ray.setFromCamera(ndc, camera);
@@ -1515,33 +1579,39 @@ function pick(){
   const lat = 90 - Math.acos(clamp(loc.y, -1, 1))*180/Math.PI, lon = ((Math.atan2(loc.z, -loc.x)*180/Math.PI - 180 + 540) % 360) - 180;
   const dayside = pt.clone().normalize().dot(SUN) > 0;
   if (fx.pins > .5) for (const k in PLACES){ const p = PLACES[k]; p.spr.getWorldPosition(sp4); const sc = screenOf(sp4, 0);
-    if ((sc && Math.hypot(sc.x - ptr.x, sc.y - ptr.y) < 26 && sp4.distanceTo(pt) < .2) || angDist(lat, lon, p.lat, p.lon) < 2)
+    if ((sc && Math.hypot(sc.x - ptr.x, sc.y - ptr.y) < (TOUCH ? 44 : 26) && sp4.distanceTo(pt) < .2) || angDist(lat, lon, p.lat, p.lon) < 2)
       return { key:'pin-' + k, k:fmtLL(p.lat, p.lon), title:p.title, meta:p.sub, note:p.note, go:CH[cur]?.id === p.go ? null : p.go, pt:sp4.clone() }; }
   if (angDist(lat, lon, 51.45, -2.59) < 1.6) return { key:'gs', k:fmtLL(51.45, -2.59), title:'Bristol ground station', note:'Where commands are sent up to the CubeSat.', pt };
   return { key:'earth', k:fmtLL(lat, lon), title:'Earth', meta:(dayside ? 'Day side' : 'Night side') + ' · seen from orbit', pt, live:true };
 }
 function showTip(h){
+  if (TOUCH) docEl.classList.toggle('inspecting', !!h);
   if (!h){ tip.classList.remove('on'); return; }
-  const html = `<span class="k">${h.k}</span><b>${h.title}</b>${h.meta ? `<span class="m">${h.meta}</span>` : ''}${h.note ? `<p>${h.note}</p>` : ''}${h.go ? '<em>Click to travel →</em>' : ''}`;
+  const html = `<span class="k">${h.k}</span><b>${h.title}</b>${h.meta ? `<span class="m">${h.meta}</span>` : ''}${h.note ? `<p>${h.note}</p>` : ''}${h.go ? `<em>${TOUCH ? 'Tap again to travel →' : 'Click to travel →'}</em>` : ''}`;
   if (tip._h !== html){ tip.innerHTML = html; tip._h = html; }
   tip.classList.add('on');
 }
+const docEl = document.documentElement;
 canvas.addEventListener('pointerdown', e => {
-  if (!started || e.pointerType === 'touch' || e.button !== 0) return;
+  if (!started || e.button !== 0) return;
+  if (e.pointerType === 'touch'){ tp = { id:e.pointerId, x0:e.clientX, y0:e.clientY, lx:e.clientX, ly:e.clientY, mode:null }; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} return; }
   ptr.down = true; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.moved = 0; canvas.setPointerCapture(e.pointerId);
 });
 addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch'){ touchMove(e); return; }
   ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = e.target === canvas;
   if (!ptr.down) return;
   const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.moved += Math.abs(dx) + Math.abs(dy);
   if (ptr.moved > 4){ body.classList.add('grabbing'); view.vy = -dx*.0042; view.vp = -dy*.0032; view.yaw += view.vy; view.pitch = clamp(view.pitch + view.vp, -1.2, 1.2); }
 });
-addEventListener('pointerup', () => {
+addEventListener('pointercancel', () => { tp = null; });
+addEventListener('pointerup', e => {
+  if (e.pointerType === 'touch'){ touchEnd(e); return; }
   if (!ptr.down) return; ptr.down = false; body.classList.remove('grabbing');
   if (ptr.moved < 5 && hover?.go && !busy){ audio.on && audio.click(); go(IDX[hover.go]); }
 });
 document.addEventListener('pointerleave', () => { ptr.on = false; });
-addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.setSize(W, H); composer.setSize(W, H); bloom.resolution.set(W/2, H/2); camera.aspect = W/H; camera.updateProjectionMatrix(); });
+addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.setSize(W, H); composer.setSize(W, H); bloom.resolution.set(W/BD, H/BD); camera.aspect = W/H; camera.updateProjectionMatrix(); });
 
 /* =====================================================================
    LOADING + GATE
@@ -1573,12 +1643,12 @@ const clock = new THREE.Clock(); let time = 0;
 const tmp = V(0,0,0), tmp2 = V(0,0,0), gsW = V(0,0,0), right = V(0,0,0), upv = V(0,0,0);
 /* ---------- post-processing ---------- */
 const smoothstep = (a, b, x) => { const t = clamp((x - a)/(b - a), 0, 1); return t*t*(3 - 2*t); };
-const PPR = Math.min(PR, 1.5);
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth*PPR, innerHeight*PPR, { type:THREE.HalfFloatType, samples:2 }));
+const PPR = Math.min(PR, MOBILE ? 1.25 : 1.5), WT = MOBILE ? 5 : 8, BD = MOBILE ? 3 : 2;
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth*PPR, innerHeight*PPR, { type:THREE.HalfFloatType, samples:MOBILE ? 0 : 2 }));
 composer.setPixelRatio(PPR); composer.setSize(innerWidth, innerHeight);
 const scenePass = new RenderPass(cosmos, camera); composer.addPass(scenePass);
 const warpPass = new RenderPass(warpScene, camera); warpPass.clear = false; composer.addPass(warpPass);
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth/2, innerHeight/2), .8, .55, .62); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth/BD, innerHeight/BD), .8, .55, .62); composer.addPass(bloom);
 const finalPass = new ShaderPass({
   uniforms:{ tDiffuse:{value:null}, uWarp:{value:0}, uTime:{value:0}, uSun:{value:new THREE.Vector2(.5,.5)}, uFlare:{value:0}, uAspect:{value:innerWidth/innerHeight} },
   vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -1588,7 +1658,7 @@ const finalPass = new ShaderPass({
       vec2 c = vUv - .5; float d = length(c);
       // radial zoom blur while warping
       vec3 col = texture2D(tDiffuse, vUv).rgb;
-      if (uWarp > .02){ float tot = 1.; for (int i=1; i<8; i++){ float k = float(i)/7.; float w = 1. - k*.6; col += texture2D(tDiffuse, .5 + c*(1. - uWarp*.05*k)).rgb*w; tot += w; } col /= tot; }
+      if (uWarp > .02){ float tot = 1.; for (int i=1; i<${WT}; i++){ float k = float(i)/${WT - 1}.; float w = 1. - k*.6; col += texture2D(tDiffuse, .5 + c*(1. - uWarp*.05*k)).rgb*w; tot += w; } col /= tot; }
       // chromatic aberration toward the edges
       float ca = .0012 + d*d*.01 + uWarp*.005;
       col.r = mix(col.r, texture2D(tDiffuse, .5 + c*(1. + ca)).r, .85);
@@ -1617,7 +1687,7 @@ const finalPass = new ShaderPass({
 composer.addPass(finalPass);
 composer.addPass(new OutputPass());
 const sunW = new THREE.Vector3(), sunNdc = new THREE.Vector3(); let flareAmt = 0;
-const QUALITY = [1, 1.25, PPR]; const perf = { acc:0, n:0, level:2 };
+const QUALITY = MOBILE ? [.75, 1, PPR] : [1, 1.25, PPR]; const perf = { acc:0, n:0, level:2 };
 function setQuality(l){ perf.level = l; const q = Math.min(QUALITY[l], PPR); renderer.setPixelRatio(q); renderer.setSize(W, H); composer.setPixelRatio(q); composer.setSize(W, H); }
 addEventListener('resize', () => { finalPass.uniforms.uAspect.value = innerWidth/innerHeight; });
 
@@ -1625,7 +1695,9 @@ function frame(){
   const raw = clock.getDelta(), dt = Math.min(raw, .05); time += dt;
   // adaptive quality: step resolution down if frames are consistently slow
   perf.acc += raw; perf.n++;
-  if (perf.acc > 2.5){ const avg = perf.acc/perf.n; if (started && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1); perf.acc = 0; perf.n = 0; }
+  if (perf.acc > 2.5){ const avg = perf.acc/perf.n; if (started && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1);
+    else if (MOBILE && started && avg > 1/30 && avg < .4 && perf.level === 0 && bloom.enabled) bloom.enabled = false; // last resort on weak phones
+    perf.acc = 0; perf.n = 0; }
   let warpGoal = 0;
   if (travel){
     travel.t = Math.min(1, travel.t + dt/travel.dur);
@@ -1660,11 +1732,12 @@ function frame(){
   const dr = rig.drift*(reduceMotion ? .2 : 1);
   camera.position.addScaledVector(right, Math.sin(time*.11)*dr + mouse.sx*dr*.6).addScaledVector(upv, Math.cos(time*.09)*dr*.6 - mouse.sy*dr*.4);
   camera.lookAt(smLook);
-  fov = damp(fov, 50 + warpAmt*22, 5, dt); camera.fov = fov;
+  const baseFov = W/H < .9 ? Math.min(74, 2*Math.atan(Math.tan(25*Math.PI/180)*Math.pow(.9/(W/H), .75))*180/Math.PI) : 50;
+  fov = damp(fov, baseFov + warpAmt*22, 5, dt); camera.fov = fov;
   // frame the subject beside the text panel
   const ch = CH[cur];
   const shift = W > 860 && started ? -W*(ch?.wide ? .06 : .17) : 0;
-  const shiftY = W <= 860 && started ? H*.16 : 0;
+  const shiftY = W <= 860 && started ? H*(W < H ? .25 : .16) : 0;
   camera.setViewOffset(W, H, shift, shiftY, W, H);
 
   if (active === cosmos){
@@ -1690,7 +1763,7 @@ function frame(){
       p.ring.material.opacity = pa*(1 - pulse)*.9; p.ring.scale.setScalar(1 + pulse*3.2);
       if (pa > .01){ p.spr.getWorldPosition(tmp); const facing = tmp.clone().normalize().dot(tmp2.copy(camera.position).sub(tmp).normalize());
         const s = screenOf(tmp, 0); const o = s ? pa*smoothstep(.05, .3, facing) : 0;
-        if (s){ const lw = p.el.offsetWidth, lx = s.x + 12 + lw > W - 16 ? s.x - 12 - lw : s.x + 12; p.el.classList.toggle('flip', lx < s.x); p.el.style.transform = `translate3d(${lx.toFixed(1)}px,${(s.y - 5).toFixed(1)}px,0)`; }
+        if (s){ const lw = p.el.offsetWidth; let lx = s.x + 12 + lw > W - 16 ? s.x - 12 - lw : s.x + 12; if (lx < 8) lx = Math.min(s.x + 12, W - lw - 8); p.el.classList.toggle('flip', lx < s.x); p.el.style.transform = `translate3d(${lx.toFixed(1)}px,${(s.y - 5).toFixed(1)}px,0)`; }
         p.el.style.opacity = o.toFixed(3); }
       else if (p.el.style.opacity !== '0') p.el.style.opacity = '0'; }
     for (const [arc, v] of [[arc1, fx.r1], [arc2, fx.r2]]){ arc.material.uniforms.uP.value = v; arc.material.uniforms.uT.value = time; arc.visible = v > .002;
