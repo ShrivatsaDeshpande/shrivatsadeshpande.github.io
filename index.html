@@ -524,7 +524,6 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* =====================================================================
    CONTACT — public email and downloadable documents
@@ -885,7 +884,7 @@ const audio = new SpaceAudio();
    RENDERER + SCENES
    ===================================================================== */
 const canvas = $('#scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, powerPreference:'high-performance' }); // the composer renders the scene; the screen only gets the finished image
 const PR = Math.min(devicePixelRatio, MOBILE ? 1.5 : 2);
 renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1252,27 +1251,6 @@ const blackHole = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.Shader
 blackHole.position.copy(BH_POS); blackHole.scale.setScalar(3000); cosmos.add(blackHole);
 const bhGlow = sprite("#ffb070", 3400, .12, SOFT); bhGlow.position.copy(BH_POS); cosmos.add(bhGlow);
 
-/* ---------- warp streaks (rendered in camera space as an overlay) ---------- */
-const warpScene = new THREE.Scene();
-const warp = (() => {
-  const N = 1600, pos = new Float32Array(N*2*3), aZ = new Float32Array(N*2), aEnd = new Float32Array(N*2), aHue = new Float32Array(N*2);
-  for (let i=0;i<N;i++){
-    const a = Math.random()*Math.PI*2, r = 18 + Math.pow(Math.random(), .6)*260, z = -Math.random()*3000, h = Math.random();
-    for (let e=0;e<2;e++){ const k = i*2 + e; pos.set([Math.cos(a)*r, Math.sin(a)*r, 0], k*3); aZ[k] = z; aEnd[k] = e; aHue[k] = h; }
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('aZ', new THREE.BufferAttribute(aZ,1)); g.setAttribute('aEnd', new THREE.BufferAttribute(aEnd,1)); g.setAttribute('aHue', new THREE.BufferAttribute(aHue,1));
-  const m = new THREE.ShaderMaterial({
-    uniforms:{ uT:{value:0}, uLen:{value:0}, uA:{value:0} },
-    vertexShader:`attribute float aZ; attribute float aEnd; attribute float aHue; uniform float uT; uniform float uLen; varying float vE; varying float vH; varying float vD;
-      void main(){ float z = mod(aZ + uT, 3000.) - 3000.; z -= aEnd*uLen; vE = aEnd; vH = aHue; vD = clamp(-z/3000., 0., 1.);
-        gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position.xy, z, 1.); }`,
-    fragmentShader:`uniform float uA; varying float vE; varying float vH; varying float vD;
-      void main(){ vec3 c = mix(vec3(.75,.85,1.), vec3(1.,.82,.6), step(.8, vH)); gl_FragColor = vec4(c, uA*(1. - vE)*(1. - vD)*.9); }`,
-    transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending
-  });
-  const l = new THREE.LineSegments(g, m); l.frustumCulled = false; l.matrixAutoUpdate = false; return l;
-})();
-warpScene.add(warp);
 
 /* =====================================================================
    ORBIT SCENE — Earth (real textures), Moon, debris, CubeSat, GPS, beams
@@ -2649,15 +2627,17 @@ addEventListener('keydown', e => {
   if (e.key.toLowerCase() === 'm') setSound(!audio.on);
 });
 // wheel & swipe navigation (lets a long panel scroll first)
-let wheelLock = 0;
+let wheelLock = 0, panelMoved = 0;
+inner.addEventListener('scroll', () => { panelMoved = performance.now(); }, { passive:true });
+const panelRoom = dir => inner.scrollHeight > inner.clientHeight + 4 && (dir > 0 ? inner.scrollTop + inner.clientHeight < inner.scrollHeight - 2 : inner.scrollTop > 0);
 addEventListener('wheel', e => {
   if (e.target.closest?.('#console, #explore, #ask')) return;
   if (ex.on){ if (!busy && ex.target){ const T = EXPLORE[ex.target]; ex.goal = clamp(ex.goal*Math.exp(clamp(e.deltaY, -120, 120)*.0016), T.min, T.max); ex.last = performance.now(); } return; }
   if (!started || busy || performance.now() < wheelLock) return;
-  if (e.target.closest('#panel') && inner.scrollHeight > inner.clientHeight + 4){
-    const atEnd = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2, atTop = inner.scrollTop <= 0;
-    if (!(e.deltaY > 0 && atEnd) && !(e.deltaY < 0 && atTop)) return;
-  }
+  // a long panel scrolls first, wherever the pointer is
+  if (panelRoom(e.deltaY)){ if (!e.target.closest('#panel')) inner.scrollTop += e.deltaMode === 1 ? e.deltaY*32 : e.deltaY; return; }
+  // just reached the end: wait for the scroll (and trackpad momentum) to settle before moving on
+  if (performance.now() - panelMoved < 450){ panelMoved = performance.now(); return; }
   if (Math.abs(e.deltaY) < 25) return;
   wheelLock = performance.now() + 1400;
   e.deltaY > 0 ? next() : prev();
@@ -2685,7 +2665,9 @@ function touchEnd(e){
   if (!tp || e.pointerId !== tp.id) return; const t = tp; tp = null;
   if (t.mode || Math.abs(e.clientY - t.y0) < 12) setTimeout(() => document.documentElement.classList.add('used'), 4000);
   const dy = e.clientY - t.y0;
-  if (t.mode === 'swipe'){ if (Math.abs(dy) > 50 && !busy){ ptr.on = false; dy < 0 ? next() : prev(); } return; }
+  if (t.mode === 'swipe'){ if (Math.abs(dy) > 50 && !busy){ ptr.on = false;
+      if (panelRoom(-dy)) inner.scrollBy({ top:clamp(-dy*1.6, -inner.clientHeight*.8, inner.clientHeight*.8), behavior:'smooth' });
+      else dy < 0 ? next() : prev(); } return; }
   if (t.mode) return;
   ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
   const h = pick(); clearTimeout(tipTimer);
@@ -2852,10 +2834,9 @@ const tmp = V(0,0,0), tmp2 = V(0,0,0), gsW = V(0,0,0), right = V(0,0,0), upv = V
 /* ---------- post-processing ---------- */
 const smoothstep = (a, b, x) => { const t = clamp((x - a)/(b - a), 0, 1); return t*t*(3 - 2*t); };
 const PPR = Math.min(PR, MOBILE ? 1.25 : 1.5), WT = MOBILE ? 5 : 8, BD = MOBILE ? 3 : 2;
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth*PPR, innerHeight*PPR, { type:THREE.HalfFloatType, samples:MOBILE ? 0 : 2 }));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth*PPR, innerHeight*PPR, { type:THREE.HalfFloatType }));
 composer.setPixelRatio(PPR); composer.setSize(innerWidth, innerHeight);
 const scenePass = new RenderPass(cosmos, camera); composer.addPass(scenePass);
-const warpPass = new RenderPass(warpScene, camera); warpPass.clear = false; composer.addPass(warpPass);
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth/BD, innerHeight/BD), .8, .55, .62); composer.addPass(bloom);
 const finalPass = new ShaderPass({
   uniforms:{ tDiffuse:{value:null}, uWarp:{value:0}, uTime:{value:0}, uSun:{value:new THREE.Vector2(.5,.5)}, uFlare:{value:0}, uAspect:{value:innerWidth/innerHeight} },
@@ -2864,11 +2845,9 @@ const finalPass = new ShaderPass({
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
     void main(){
       vec2 c = vUv - .5; float d = length(c);
-      // radial zoom blur while warping
       vec3 col = texture2D(tDiffuse, vUv).rgb;
-      if (uWarp > .02){ float tot = 1.; for (int i=1; i<${WT}; i++){ float k = float(i)/${WT - 1}.; float w = 1. - k*.6; col += texture2D(tDiffuse, .5 + c*(1. - uWarp*.05*k)).rgb*w; tot += w; } col /= tot; }
       // chromatic aberration toward the edges
-      float ca = .0012 + d*d*.01 + uWarp*.005;
+      float ca = .0012 + d*d*.01 + uWarp*.003;
       col.r = mix(col.r, texture2D(tDiffuse, .5 + c*(1. + ca)).r, .85);
       col.b = mix(col.b, texture2D(tDiffuse, .5 + c*(1. - ca)).b, .85);
       // lens flare: anamorphic streak + ghosts mirrored through the centre
@@ -2890,10 +2869,11 @@ const finalPass = new ShaderPass({
       col *= mix(1., smoothstep(.95, .25, d), .55);
       col += (h(vUv*1000. + uTime) - .5)*.022;
       gl_FragColor = vec4(col, 1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }`
 });
-composer.addPass(finalPass);
-composer.addPass(new OutputPass());
+composer.addPass(finalPass); // last pass draws straight to the screen with tone mapping + sRGB (no separate output pass)
 const sunW = new THREE.Vector3(), sunNdc = new THREE.Vector3(); let flareAmt = 0;
 const QUALITY = MOBILE ? [.75, 1, PPR] : [1, 1.25, PPR]; const perf = { acc:0, n:0, level:2 };
 function setQuality(l){ perf.level = l; const q = Math.min(QUALITY[l], PPR); renderer.setPixelRatio(q); renderer.setSize(W, H); composer.setPixelRatio(q); composer.setSize(W, H); }
@@ -2904,8 +2884,10 @@ function frame(){
   tickTransit();
   // adaptive quality: step resolution down if frames are consistently slow
   perf.acc += raw; perf.n++;
-  if (perf.acc > 2.5){ const avg = perf.acc/perf.n; if (started && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1);
-    else if (MOBILE && started && avg > 1/30 && avg < .4 && perf.level === 0 && bloom.enabled) bloom.enabled = false; // last resort on weak phones
+  // only while the gate is up (after warm-up) or while parked at a stop: resizing buffers mid-flight causes a visible hitch
+  if (perf.acc > 2.5){ const avg = perf.acc/perf.n, calm = started ? !travel && !busy : !$('#go-quiet').disabled;
+    if (calm && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1);
+    else if (MOBILE && calm && started && avg > 1/30 && avg < .4 && perf.level === 0 && bloom.enabled) bloom.enabled = false; // last resort on weak phones
     perf.acc = 0; perf.n = 0; }
   let warpGoal = 0;
   if (travel){
@@ -2950,7 +2932,7 @@ function frame(){
   camera.position.addScaledVector(right, Math.sin(time*.11)*dr + mouse.sx*dr*.6).addScaledVector(upv, Math.cos(time*.09)*dr*.6 - mouse.sy*dr*.4);
   camera.lookAt(smLook);
   const baseFov = W/H < .9 ? Math.min(74, 2*Math.atan(Math.tan(25*Math.PI/180)*Math.pow(.9/(W/H), .75))*180/Math.PI) : 50;
-  fov = damp(fov, baseFov + warpAmt*22, 5, dt); camera.fov = fov;
+  fov = damp(fov, baseFov + warpAmt*12, 5, dt); camera.fov = fov;
   // frame the subject beside the text panel
   const ch = CH[cur];
   const shift = W > 860 && started && !ex.on ? -W*(ch?.wide ? .06 : .17) : 0;
@@ -3031,13 +3013,9 @@ function frame(){
   else retA = damp(retA, 0, 10, dt);
   reticle.material.opacity = retA*.85; reticle.visible = retA > .01;
 
-  // warp streaks follow the camera
-  camera.updateMatrixWorld(); warp.matrix.copy(camera.matrixWorld); warp.matrixWorld.copy(camera.matrixWorld);
-  warpT += dt*(400 + warpAmt*9000);
-  const wu = warp.material.uniforms; wu.uT.value = warpT; wu.uLen.value = 30 + warpAmt*900; wu.uA.value = clamp(warpAmt, 0, 1)*.85;
 
   // cinematic post: bloom, warp blur, chromatic aberration, flare, vignette
-  scenePass.scene = active; warpPass.enabled = warpAmt > .01;
+  scenePass.scene = active;
   const fu = finalPass.uniforms; fu.uWarp.value = warpAmt; fu.uTime.value = time;
   let flare = 0;
   if (active === orbit){
