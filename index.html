@@ -490,7 +490,7 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
   <div class="ex-dock">
     <div class="ex-row"><span class="ex-h">Galaxies</span><button data-ex="mw">Milky Way</button><button data-ex="m31">Andromeda</button><button data-ex="m51">Whirlpool</button><button data-ex="n1300">NGC 1300</button><button data-ex="m101">Pinwheel</button></div>
     <div class="ex-row"><span class="ex-h">Solar system</span><button data-ex="system">Overview</button><button data-ex="sun">Sun</button><button data-ex="mercury">Mercury</button><button data-ex="venus">Venus</button><button data-ex="earth">Earth</button><button data-ex="moon">Moon</button><button data-ex="mars">Mars</button><button data-ex="jupiter">Jupiter</button><button data-ex="saturn">Saturn</button><button data-ex="uranus">Uranus</button><button data-ex="neptune">Neptune</button></div>
-    <div class="ex-row"><span class="ex-h">Around Earth</span><button data-ex="iss">ISS</button><button data-ex="tiangong">Tiangong</button><button data-ex="hubble">Hubble</button><button data-ex="jwst">Webb</button><button data-ex="sats">Satellites</button><span class="ex-sep"></span><span class="ex-h">On Earth</span><button data-ex="pune">Pune</button><button data-ex="bhopal">Bhopal</button><button data-ex="bristol">Bristol</button></div>
+    <div class="ex-row"><span class="ex-h">Around Earth</span><button data-ex="iss">ISS</button><button data-ex="tiangong">Tiangong</button><button data-ex="hubble">Hubble</button><button data-ex="jwst">Webb</button><button data-ex="sats">Satellites</button><span class="ex-sep"></span><span class="ex-h">On Earth</span><button data-ex="pune">Pune</button><button data-ex="bristol">Bristol</button></div>
     <div class="ex-row ex-search"><form id="ex-form" role="search"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input id="ex-q" type="search" placeholder="Search the universe: Andromeda, the Sun, Bristol…" autocomplete="off" aria-label="Search for a destination"><button type="submit">Fly there</button></form><button class="ex-close" id="ex-close">Back to the story</button></div>
   </div>
 </section>
@@ -549,16 +549,23 @@ const CH = [
   <p>That is where I started asking how things work, and soon after, how they break.</p>
   <div class="stats" style="--n:2"><div><b class="sm">18.52° N</b><span>Latitude</span></div><div><b class="sm">73.86° E</b><span>Longitude</span></div></div>
   <p class="note"><span class="m-desk">Drag the globe to look around, and hover over the glowing pins.</span><span class="m-touch">Swipe sideways to turn the globe, and tap the glowing pins.</span></p>`},
-{ id:'vit', rail:'VIT Bhopal', scene:'orbit', st:'vit', loc:'Bhopal, India · 23.26° N 77.41° E', mood:'home', accent:'#7fdfff', fx:{ pins:1, route:1 },
-  html:`<p class="kicker">Waypoint 02 · Bhopal, India</p>
-  <h2 class="title">Learning to build, <em>then to break.</em></h2>
-  <p class="lead">I moved 640 km north-east to <strong>VIT Bhopal University</strong> for my bachelor's degree.</p>
-  <p>Alongside my degree I went after real security work: I earned the <strong>Certified Ethical Hacker</strong> credential and completed two cybersecurity internships, finding and fixing vulnerabilities in live systems.</p>
-  <div class="stats"><div><b class="sm">640 km</b><span>Pune to Bhopal</span></div><div><b>2</b><span>Security internships</span></div><div><b class="sm">CEH</b><span>EC-Council · 2024</span></div></div>`},
-{ id:'bristol', rail:'Bristol', scene:'orbit', st:'bristol', loc:'Bristol, United Kingdom · 51.45° N 2.59° W', mood:'secure', accent:'#5df0a4', fx:{ pins:1, route:2 },
+{ id:'aipune', rail:'AI Intern', scene:'orbit', st:'aipune', loc:'Pune, India · Pragmatic Techsoft', mood:'home', accent:'#c9a6ff', fx:{ pins:1 },
+  html:`<p class="kicker">Waypoint 02 · Pune, India</p>
+  <h2 class="title">Building with <em>AI.</em></h2>
+  <p class="lead">Back in Pune, I joined <strong>Pragmatic Techsoft</strong> as an <strong>AI Intern</strong>, building real products with their teams.</p>
+  <div class="rows">
+    <div><span class="k">AI models</span><div><b>AI-powered tools</b><span>Built AI models and tools with API integrations and prompt workflows, and automated real-time data processing, cutting manual intervention by 50%.</span></div></div>
+    <div><span class="k">ERP</span><div><b>Odoo ERP models</b><span>Built Odoo models for the company's ERP solutions.</span></div></div>
+    <div><span class="k">EdTech</span><div><b>AI Viz Lab · EduAI Hub</b><span>In the EdTech department I built the whole lab, a place for students to explore AI hands-on, with every tool in it: music generation, image-to-video, a code helper, a language tutor, text-to-image, and Vidya, a talking AI tutor with a voice and lip-synced face.</span></div></div>
+  </div>
+  <h4>APIs I integrated</h4>
+  <ul class="tags"><li>Gemini</li><li>OpenAI</li><li>Anthropic</li><li>fal.ai</li><li>ElevenLabs · Vidya's voice</li><li>Simli · lip-sync</li></ul>
+  <div class="stats"><div><b class="sm">7 months</b><span>Dec 2024 – Jun 2025</span></div><div><b class="sm">−50%</b><span>Manual work</span></div><div><b>3</b><span>Product areas</span></div></div>
+  <div class="links"><a class="btn" href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See AI Viz Lab ↗</a></div>`},
+{ id:'bristol', rail:'Bristol', scene:'orbit', st:'bristol', loc:'Bristol, United Kingdom · 51.45° N 2.59° W', mood:'secure', accent:'#5df0a4', fx:{ pins:1, route:1 },
   html:`<p class="kicker">Waypoint 03 · Bristol, United Kingdom</p>
   <h2 class="title">7,480 km west, <em>to Bristol.</em></h2>
-  <p class="lead">I came to the UK for an <strong>MSc in Cyber Security (Software Security)</strong> at the <strong>University of Bristol</strong>, and graduated with a <strong>Distinction</strong>.</p>
+  <p class="lead">After a B.Tech in Computer Science at VIT Bhopal University, I came to the UK for an <strong>MSc in Cyber Security (Software Security)</strong> at the <strong>University of Bristol</strong>, and graduated with a <strong>Distinction</strong>.</p>
   <p>My dissertation pointed me back at the sky, at the flight software of a small satellite. We'll return to it at the end. First, the experience I picked up along the way.</p>
   <div class="stats"><div><b class="sm">Distinction</b><span>MSc Cyber Security</span></div><div><b class="sm">7,480 km</b><span>Pune to Bristol</span></div><div><b class="sm">NOS3</b><span>CubeSat dissertation</span></div></div>`},
 { id:'log', rail:'Experience', scene:'cosmos', st:'g1', loc:'Andromeda Galaxy · M31 · 2.5 million light-years', mood:'cosmos', accent:'#c9a6ff',
@@ -691,7 +698,7 @@ const CH = [
 ];
 const IDX = Object.fromEntries(CH.map((c,i) => [c.id, i]));
 const MAIN = CH.filter(c => !c.diss || c.diss === 1); // rail entries
-const WAYPOINTS = ['intro','roots','vit','bristol','log','payloads','craft','home','contact'];
+const WAYPOINTS = ['intro','roots','aipune','bristol','log','payloads','craft','home','contact'];
 
 const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
@@ -1518,10 +1525,9 @@ gs.add(sprite('#ffb45c', .05, 1));
 const gsRing = new THREE.Mesh(new THREE.RingGeometry(.012, .015, 48), new THREE.MeshBasicMaterial({ color:0xffb45c, transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending }));
 gsRing.lookAt(gsLocal.clone().multiplyScalar(2)); gs.add(gsRing);
 
-// story pins: Pune → Bhopal → Bristol
+// story pins: Pune → Bristol
 const PLACES = {
-  pune:{ lat:18.52, lon:73.86, color:'#ffb45c', label:"Pune · The Bishop's School", title:'Pune, India', sub:"The Bishop's School", note:'Where it all began.', go:'roots' },
-  bhopal:{ lat:23.26, lon:77.41, color:'#7fdfff', label:'Bhopal · VIT Bhopal University', title:'Bhopal, India', sub:'VIT Bhopal University', note:"Bachelor's degree, CEH, and my first security internships.", go:'vit' },
+  pune:{ lat:18.52, lon:73.86, color:'#ffb45c', label:"Pune · The Bishop's School · Pragmatic Techsoft", title:'Pune, India', sub:"The Bishop's School · Pragmatic Techsoft", note:'Where it all began, and where I worked as an AI intern.', go:'roots' },
   bristol:{ lat:51.45, lon:-2.59, color:'#5df0a4', label:'Bristol · University of Bristol', title:'Bristol, United Kingdom', sub:'University of Bristol', note:'MSc Cyber Security (Software Security), graduated with a Distinction. The ground station for my CubeSat research.', go:'bristol' }
 };
 const pinGroup = new THREE.Group(); earthFrame.add(pinGroup);
@@ -1571,9 +1577,8 @@ function launchComet(fromKey, toKey){
   const A = PLACES[fromKey], Bp = PLACES[toKey];
   comet.path = gcPath(A.local, Bp.local, A.local.angleTo(Bp.local) > .3 ? .1 : .025); comet.t = 0; comet.len = A.local.angleTo(Bp.local) > .3 ? .22 : .45;
 }
-const PLACE_OF = { roots:'pune', vit:'bhopal', bristol:'bristol' };
-const arc1 = routeArc(PLACES.pune.local, PLACES.bhopal.local, .012, '#7fdfff'); pinGroup.add(arc1);
-const arc2 = routeArc(PLACES.bhopal.local, PLACES.bristol.local, .09, '#5df0a4'); pinGroup.add(arc2);
+const PLACE_OF = { roots:'pune', aipune:'pune', bristol:'bristol' };
+const arc1 = routeArc(PLACES.pune.local, PLACES.bristol.local, .09, '#5df0a4'); pinGroup.add(arc1);
 
 const moon = new THREE.Mesh(new THREE.SphereGeometry(.27, 64, 64), new THREE.MeshStandardMaterial({ map:tMoon, bumpMap:tMoon, bumpScale:1.2, roughness:1 }));
 moon.position.set(-7.5, 1.6, -5.5); orbit.add(moon);
@@ -1887,7 +1892,7 @@ const STATIONS = {
   mwDive:{ pos:gw('mw').clone().add(V(420, 30, 360)), look:gw('mw').clone().add(V(900, 0, 900)), drift:0 },
   orbitFar:{ pos:V(4, 6, 60), look:ORIGIN, drift:0 },
   roots:{ pos:geo(4, 62, 2.9), look:geo(19, 76, .5), drift:.02, globe:1 },
-  vit:{ pos:geo(10, 86, 2.45), look:geo(21, 78, .6), drift:.02, globe:1 },
+  aipune:{ pos:geo(24, 88, 1.9), look:geo(18.5, 74, .8), drift:.015, globe:1 },
   bristol:{ pos:geo(28, 26, 3.25), look:geo(36, 22, .3), drift:.03, globe:1 },
   home:{ pos:V(1.1, 1.05, 3.3), look:V(.15, .1, 0), drift:.04, globe:1 },
   d1:{ pos:at(SAT_POS, .05, .12, .035), look:at(SAT_POS, -.01, -.02, 0), drift:.004 },
@@ -1947,7 +1952,7 @@ function applyFx(ch){
   const f = ch.fx || {};
   fxTarget = { beam: f.beam ? 1 : 0, pk: (f.packets || f.packetsOk) ? 1 : 0, gps: f.gps ? 1 : 0, spoof: f.spoof ? 1 : 0, red: f.inside ? 1 : 0, shield: f.shield ? 1 : 0, wobble: f.wobble ? 1 : 0,
     pins: f.pins ? 1 : 0, r1: f.route >= 1 ? 1 : 0, r2: f.route >= 2 ? 1 : 0,
-    debris: ['d1','d6','d7'].includes(ch.id) ? .45 : ['roots','vit','bristol'].includes(ch.id) ? .2 : 1 };
+    debris: ['d1','d6','d7'].includes(ch.id) ? .45 : ['roots','aipune','bristol'].includes(ch.id) ? .2 : 1 };
   if (f.beam) fxC.beam.set(f.beam);
   if (f.packets) fxC.pk.set(f.packets);
   if (f.packetsOk) fxC.pk.set('#5df0a4');
@@ -2009,7 +2014,7 @@ function chapterSounds(ch){
 const TRANSIT = {
   intro:['The deep field', 'Edge of the observable universe'],
   roots:['Pune, India', "Origins · The Bishop's School"],
-  vit:['Bhopal, India', 'VIT Bhopal University · 640 km north-east'],
+  aipune:['Pune, India', 'AI Intern · Pragmatic Techsoft'],
   bristol:['Bristol, UK', 'University of Bristol · 7,480 km west'],
   log:['Andromeda Galaxy', 'Experience · 2.5 million light-years'],
   payloads:['Whirlpool Galaxy', 'Projects · ~31 million light-years'],
@@ -2057,8 +2062,7 @@ const EXPLORE = {
   hubble:{ scene:'orbit', name:'Hubble Space Telescope', short:'Hubble', k:'In orbit since 1990 · about 520 km up', note:'It took the Whirlpool, Pinwheel and NGC 1300 photos that three of this site’s galaxies are rebuilt from.', c:() => ST.hubble.g.position, n:() => stationView('hubble'), d:.06, min:.02, max:.6, moving:1 },
   jwst:{ scene:'orbit', name:'James Webb Space Telescope', short:'Webb', k:'1.5 million km away, at L2', note:'Its 6.5 m gold mirror hides behind a sunshield the size of a tennis court, cooled to about −233 °C. Drawn much closer here.', c:() => webb.position, n:() => V(.5, .62, -.6).applyQuaternion(webb.quaternion).normalize(), d:.36, min:.12, max:3 },
   sats:{ scene:'orbit', name:'Satellites around Earth', k:'More than 10,000 working satellites', note:'In their real orbital planes: Starlink in blue-white, OneWeb in amber, Iridium in green, and the GPS and Galileo navigation satellites further out (drawn closer than life).', c:() => ORIGIN, n:() => SUN.clone().add(V(0, .6, .5)).normalize(), d:3.6, min:1.5, max:14, tilt:.3 },
-  pune:{ scene:'orbit', name:'Pune, India', k:'18.52° N · 73.86° E', note:"Where the journey began, at The Bishop's School.", c:() => ORIGIN, n:() => placeDir('pune'), d:2.3, min:1.4, max:12, tilt:.06, pins:1 },
-  bhopal:{ scene:'orbit', name:'Bhopal, India', k:'23.26° N · 77.41° E', note:'VIT Bhopal University, where I studied for my bachelor’s degree.', c:() => ORIGIN, n:() => placeDir('bhopal'), d:2.3, min:1.4, max:12, tilt:.06, pins:1 },
+  pune:{ scene:'orbit', name:'Pune, India', k:'18.52° N · 73.86° E', note:"Where the journey began, at The Bishop's School, and where I worked as an AI intern at Pragmatic Techsoft.", c:() => ORIGIN, n:() => placeDir('pune'), d:2.3, min:1.4, max:12, tilt:.06, pins:1 },
   bristol:{ scene:'orbit', name:'Bristol, UK', k:'51.45° N · 2.59° W', note:'University of Bristol: MSc Cyber Security, graduated with a Distinction.', c:() => ORIGIN, n:() => placeDir('bristol'), d:2.3, min:1.4, max:12, tilt:.06, pins:1 }
 };
 const ALIAS = { system:['solar system', 'solarsystem', 'the solar system', 'planets', 'overview', 'system'],
@@ -2067,7 +2071,7 @@ const ALIAS = { system:['solar system', 'solarsystem', 'the solar system', 'plan
   jupiter:['jupiter', 'great red spot'], saturn:['saturn', 'rings'], uranus:['uranus'], neptune:['neptune'],
   iss:['iss', 'international space station', 'space station', 'station'], tiangong:['tiangong', 'chinese space station', 'css'], hubble:['hubble', 'hst', 'hubble telescope'], jwst:['webb', 'jwst', 'james webb', 'webb telescope'],
   sats:['satellites', 'satellite', 'sats', 'starlink', 'oneweb', 'iridium', 'gps', 'galileo', 'constellations'],
-  pune:['pune', 'bishops', 'bishop'], bhopal:['bhopal', 'vit'], bristol:['bristol', 'uob', 'university of bristol', 'uk'] };
+  pune:['pune', 'bishops', 'bishop', 'pragmatic'], bristol:['bristol', 'uob', 'university of bristol', 'uk'] };
 function resolvePlace(q){
   q = (q || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); if (!q) return null;
   let best = null, bl = 0;   // the longest alias the query contains (or starts) wins
@@ -2295,8 +2299,8 @@ const KB = [
 { id:'exp', g:'exp', k:'experience^2 work^1.5 worked job^2 jobs internship^2 intern^1.5 career employment industry employer company companies professional history role',
   a:`Shrivatsa has <b>three internships</b>, about 12+ months in industry:<ul><li><b>AI Intern</b>, Pragmatic Techsoft, Pune · Dec 2024 to Jun 2025</li><li><b>Cybersecurity Intern</b>, The Red Users (remote) · Aug to Sep 2024</li><li><b>Cybersecurity Intern</b>, Intrainz Edu Tech (remote) · Dec 2023 to Feb 2024</li></ul>${SHOW('log')}`,
   f:['What did he do at Pragmatic Techsoft?','What did he do at The Red Users?','What did he do at Intrainz?'] },
-{ id:'pragmatic', g:'exp', k:'pragmatic^3 techsoft^3 ai_intern^2 ai^2.5 artificial_intelligence llm prompt automation automate',
-  a:`<b>AI Intern at Pragmatic Techsoft, Pune</b> (Dec 2024 to Jun 2025):<ul><li>Built AI-powered tools using API integrations and prompt workflows.</li><li>Implemented AI automation and real-time data processing, cutting manual intervention by <b>50%</b>.</li><li>Worked with cross-functional teams to deliver AI applications that improved operational efficiency.</li></ul>`,
+{ id:'pragmatic', g:'exp', k:'pragmatic^3 techsoft^3 ai_intern^2 ai^2.5 artificial_intelligence llm prompt automation automate erp^4 edtech^4 ed_tech^4 eduai^4 eduaihub^4 ai_viz^4 aiviz^4 viz^3 vidya^4 student^2 students^2 model^1.5 odoo^4 gemini^4 openai^4 anthropic^4 claude^3 fal^4 falai^4 elevenlab^4 eleven_lab^4 simli^4 lipsync^4 lip_sync^4 lip^2 avatar^4 voice^2 api_integration^3 integrate^2.5 integrated^2.5 integration^2.5 provider^2',
+  a:`<b>AI Intern at Pragmatic Techsoft, Pune</b> (Dec 2024 to Jun 2025):<ul><li><b>AI models and tools</b>: built with API integrations and prompt workflows; AI automation and real-time data processing cut manual intervention by <b>50%</b>.</li><li><b>ERP</b>: built <b>Odoo models</b> for the company's ERP solutions.</li><li><b>EdTech</b>: built the whole of <b>AI Viz Lab</b> for EduAI Hub, where students explore AI hands-on, including every tool: music generation, image-to-video, a code helper, a language tutor, text-to-image, and <b>Vidya</b>, a talking AI tutor. He integrated APIs from <b>Gemini</b>, <b>OpenAI</b>, <b>Anthropic</b> and <b>fal.ai</b>, used <b>ElevenLabs</b> for Vidya's voice and <b>Simli</b> for the avatar's lip-sync. <a href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See it</a></li></ul>${SHOW('aipune')}`,
   f:['What did he do at The Red Users?','What projects has he built?'] },
 { id:'redusers', g:'exp', k:'red^2 red_user^3 redusers^3 web_vulnerability web_application',
   a:`<b>Cybersecurity Intern at The Red Users</b> (remote, Aug to Sep 2024):<ul><li>Found and resolved <b>15 web vulnerabilities</b>, reducing the attack surface by 30%.</li><li>Implemented intrusion detection that prevented <b>500+ web threats</b>.</li><li>Ran incident-response protocols, cutting average downtime and breach impact by 75%.</li></ul>`,
@@ -2315,7 +2319,7 @@ const KB = [
   a:`He studied for an <b>MSc in Cyber Security (Software Security)</b> at the <b>University of Bristol</b> (2025 to 2026) and graduated with a <b>Distinction</b>. His dissertation, supervised by Dr Sana Belguith, assessed the cybersecurity of small satellites using NASA's NOS3 simulator.${SHOW('bristol')}`,
   f:['What was his dissertation about?','What did the dissertation find?'] },
 { id:'btech', g:'edu', k:'btech^3 bachelor^3 undergraduate^2 vit^3 bhopal^2 cgpa^2 gpa^2 computer_science^2 engineering',
-  a:`He did a <b>B.Tech in Computer Science</b> at <b>VIT Bhopal University</b> (2021 to 2025, CGPA 7.0). Alongside the degree he earned the Certified Ethical Hacker credential, completed two cybersecurity internships, and helped run four events at The Fusion Club with a combined 6,100 attendees.${SHOW('vit')}`,
+  a:`He did a <b>B.Tech in Computer Science</b> at <b>VIT Bhopal University</b> (2021 to 2025, CGPA 7.0). Alongside the degree he earned the Certified Ethical Hacker credential, completed two cybersecurity internships, and helped run four events at The Fusion Club with a combined 6,100 attendees.`,
   f:['What certifications does he have?','What experience does he have?'] },
 { id:'school', g:'edu', k:'school^3 bishop^3 schooling childhood grew_up',
   a:`He went to <b>The Bishop's School</b> in Pune, India. That's where the journey on this site begins.${SHOW('roots')}`,
@@ -2573,7 +2577,7 @@ async function go(target){
     let est;
     if (!from || sceneNow() === to.scene){
       if (to.scene === 'cosmos') est = rig.pos.distanceTo(st.pos) > 3000 ? 4.4 : 2.8;
-      else if (from && !goFresh && PLACE_OF[from.id] && PLACE_OF[to.id]) est = PLACES[PLACE_OF[from.id]].local.angleTo(PLACES[PLACE_OF[to.id]].local) > .3 ? 4.8 : 3.4;
+      else if (from && !goFresh && PLACE_OF[from.id] && PLACE_OF[to.id] && PLACE_OF[from.id] !== PLACE_OF[to.id]) est = PLACES[PLACE_OF[from.id]].local.angleTo(PLACES[PLACE_OF[to.id]].local) > .3 ? 4.8 : 3.4;
       else est = clamp(1.8 + rig.pos.distanceTo(st.pos)*.25, 2.2, 3.6);
     } else est = to.scene === 'orbit' ? 9.4 : 7.4;
     startTransit(from, to, est);
@@ -2586,7 +2590,7 @@ async function go(target){
     } else {
       const d = rig.pos.distanceTo(st.pos);
       if (to.fx || from?.fx) applyFx(to);
-      if (from && !goFresh && PLACE_OF[from.id] && PLACE_OF[to.id]){
+      if (from && !goFresh && PLACE_OF[from.id] && PLACE_OF[to.id] && PLACE_OF[from.id] !== PLACE_OF[to.id]){
         const long = PLACES[PLACE_OF[from.id]].local.angleTo(PLACES[PLACE_OF[to.id]].local) > .3;
         launchComet(PLACE_OF[from.id], PLACE_OF[to.id]); audio.comet(long ? 4.6 : 3.2);
         await fly(st, long ? 4.8 : 3.4, { sphere:true, lift: long ? .55 : .25 });
@@ -2804,7 +2808,22 @@ addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.set
 let loaded = false;
 const setLoad = p => { $('#ld-b').style.transform = `scaleX(${p})`; $('#ld-p').textContent = `${Math.round(p*100)}%`; $('#ld-t').textContent = p >= 1 ? 'Ready for departure' : 'Charting the universe'; };
 manager.onProgress = (u, a, b) => setLoad(.25 + .75*a/b);
-const ready = () => { if (loaded) return; loaded = true; setLoad(1); $('#go-sound').disabled = false; $('#go-quiet').disabled = false; };
+// Warm the GPU up behind the gate: compile every shader and upload every mesh and texture once,
+// so the first jump into the Earth scene doesn't freeze while the browser does it mid-flight.
+async function warmScenes(){
+  const reveal = scenes => { const back = []; scenes.forEach(sc => sc.traverse(o => { back.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; })); return () => back.forEach(([o, v, f]) => { o.visible = v; o.frustumCulled = f; }); };
+  // shaders: the Earth scene isn't drawn behind the gate, so it can compile in the background
+  if (renderer.compileAsync){ const undo = reveal([orbit]); try { await renderer.compileAsync(orbit, camera); } finally { undo(); } }
+  // one off-screen draw of both scenes uploads geometry and textures (synchronous, so nothing flashes)
+  const rt = new THREE.WebGLRenderTarget(64, 64), undo = reveal([orbit, cosmos]), n = camera.near, f = camera.far;
+  try { camera.near = .002; camera.far = 300000; camera.updateProjectionMatrix();
+    renderer.setRenderTarget(rt); renderer.render(orbit, camera); renderer.render(cosmos, camera);
+  } finally { renderer.setRenderTarget(null); undo(); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); rt.dispose(); }
+}
+const ready = async () => { if (loaded) return; loaded = true; setLoad(1); $('#ld-t').textContent = 'Preparing the ship';
+  await new Promise(r => setTimeout(r, 30)); // let the 100% paint first
+  try { await warmScenes(); } catch (e) { console.warn('warm-up skipped', e); }
+  $('#ld-t').textContent = 'Ready for departure'; $('#go-sound').disabled = false; $('#go-quiet').disabled = false; };
 manager.onLoad = ready;
 setTimeout(ready, 12000); // never block the journey on textures
 setLoad(.2);
@@ -2964,7 +2983,7 @@ function frame(){
         if (s){ const lw = p.el.offsetWidth; let lx = s.x + 12 + lw > W - 16 ? s.x - 12 - lw : s.x + 12; if (lx < 8) lx = Math.min(s.x + 12, W - lw - 8); p.el.classList.toggle('flip', lx < s.x); p.el.style.transform = `translate3d(${lx.toFixed(1)}px,${(s.y - 5).toFixed(1)}px,0)`; }
         p.el.style.opacity = o.toFixed(3); }
       else if (p.el.style.opacity !== '0') p.el.style.opacity = '0'; }
-    for (const [arc, v] of [[arc1, fx.r1], [arc2, fx.r2]]){ arc.material.uniforms.uP.value = v; arc.material.uniforms.uT.value = time; arc.visible = v > .002;
+    for (const [arc, v] of [[arc1, fx.r1]]){ arc.material.uniforms.uP.value = v; arc.material.uniforms.uT.value = time; arc.visible = v > .002;
       arc.head.position.copy(arc.at(v)); arc.head.material.opacity = pa*smoothstep(0, .03, v)*(1 - smoothstep(.96, 1, v)); }
     // comet
     comet.a = damp(comet.a, comet.path ? 1 : 0, comet.path ? 6 : 2.5, dt); comet.g.visible = comet.a > .01;
