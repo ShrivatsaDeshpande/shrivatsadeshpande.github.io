@@ -47,4 +47,4 @@ lerna-debug.log*
 /coverage
 
 # TypeScript
-*.tsbuildinfo
+*.tsbuildinfosite/
