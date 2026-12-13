@@ -12,13 +12,15 @@
 <meta property="og:title" content="Shrivatsa Deshpande — A Journey to Low Earth Orbit">
 <meta property="og:description" content="Application security, DevSecOps and small-satellite cybersecurity, told as a journey across the universe.">
 <meta property="og:image" content="https://www.shrivatsa.co.uk/assets/images/logo.png">
-<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#02030a; --ink:#edf0f5; --dim:#97a0b2; --faint:#566074;
+  --bg:#02030a; --ink:#edf0f5; --dim:#97a0b2; --faint:#6d778b;
   --amber:#ffb45c; --cyan:#7fdfff; --red:#ff5a5f; --green:#5df0a4;
   --line:rgba(237,240,245,.10); --line2:rgba(237,240,245,.2);
   --serif:"Fraunces", Georgia, serif;
@@ -41,6 +43,7 @@ a{color:inherit}
   background:linear-gradient(90deg, rgba(2,3,10,.82) 0%, rgba(2,3,10,.5) 32%, transparent 58%), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.55) 100%);
   transition:opacity 1.2s var(--ease)}
 body.wide .scrim{opacity:.55}
+body.moving .scrim{opacity:0;transition:opacity 1.4s var(--ease) .2s}
 #flash{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%, #fff 0%, #cfe6ff 35%, #9ab8ff 70%, #6a7fd0 100%);transition:opacity .55s var(--ease)}
 #flash.on{opacity:1}
 #snap{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;transform-origin:50% 50%;will-change:transform,opacity,filter}
@@ -62,10 +65,12 @@ body.grabbing #cursor .r{width:46px;height:46px;margin:-23px 0 0 -23px;backgroun
 #tip .m{display:block;margin-top:6px;font:400 10px/1.5 var(--mono);letter-spacing:.06em;color:var(--dim)}
 #tip p{margin-top:7px;font:400 12.5px/1.5 var(--sans);color:rgba(237,240,245,.72)}
 #tip em{display:block;margin-top:8px;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--ink);opacity:.8}
-#hint{position:fixed;left:50%;top:34px;z-index:24;transform:translateX(-50%);display:flex;gap:16px;align-items:center;pointer-events:none;
-  font:400 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);opacity:0;transition:opacity 1s var(--ease)}
-#hint i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-body.started:not(.moving) #hint{opacity:.9}
+#hint{position:fixed;left:50%;top:26px;z-index:24;transform:translateX(-50%);display:flex;gap:14px;align-items:center;pointer-events:none;
+  padding:9px 18px;border-radius:999px;background:rgba(6,8,16,.62);border:1px solid var(--line2);box-shadow:0 8px 30px rgba(0,0,0,.35);
+  font:400 12.5px/1 var(--sans);letter-spacing:.01em;color:rgba(237,240,245,.78);white-space:nowrap;opacity:0;transition:opacity .8s var(--ease)}
+#hint b{font-weight:600;color:var(--ink)}
+#hint i{display:inline-block;width:3px;height:3px;border-radius:50%;background:rgba(237,240,245,.4)}
+body.started:not(.moving) #hint{opacity:1}
 @media (pointer:coarse), (max-width:1100px){#hint{display:none}}
 #labels .pl{position:fixed;left:0;top:0;z-index:5;pointer-events:none;opacity:0;will-change:transform,opacity;display:flex;align-items:center;gap:8px;
   font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.9)}
@@ -117,9 +122,20 @@ body.started #rail{opacity:1}
 #panel{position:fixed;z-index:20;left:max(130px, 9vw);top:50%;transform:translateY(-50%);width:min(540px, calc(100vw - 170px));max-height:calc(100vh - 200px);display:flex;flex-direction:column}
 #p-inner{overflow-y:auto;overscroll-behavior:contain;padding-right:14px;scrollbar-width:thin;scrollbar-color:var(--faint) transparent;
   mask-image:linear-gradient(transparent 0, #000 14px, #000 calc(100% - 30px), transparent 100%);-webkit-mask-image:linear-gradient(transparent 0, #000 14px, #000 calc(100% - 30px), transparent 100%);padding-top:14px;padding-bottom:30px}
+#p-inner{scrollbar-color:transparent transparent}
+#panel:hover #p-inner{scrollbar-color:rgba(237,240,245,.2) transparent}
+#p-inner::-webkit-scrollbar{width:4px}#p-inner::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+#panel:hover #p-inner::-webkit-scrollbar-thumb{background:rgba(237,240,245,.2)}
+#panel.hide #p-inner,#panel:not(.show) #p-inner{overflow:hidden;scrollbar-color:transparent transparent}
+#panel.hide{pointer-events:none}
 #p-inner > *{opacity:0;transform:translateY(22px);filter:blur(6px)}
+/* title wipes up into view; the kicker rule draws itself */
+#p-inner > .title{clip-path:inset(0 0 100% 0)}
+#panel.show #p-inner > .title{clip-path:inset(-10% -5% -20% -5%);transition:opacity 1.1s var(--ease) calc(var(--i)*70ms + 80ms),transform 1.2s var(--ease) calc(var(--i)*70ms + 80ms),filter 1s var(--ease) calc(var(--i)*70ms + 80ms),clip-path 1.3s var(--ease) calc(var(--i)*70ms + 60ms)}
+#p-inner > .kicker::before{width:0;transition:width 1s var(--ease) .35s}
+#panel.show #p-inner > .kicker::before{width:26px}
 #panel.show #p-inner > *{opacity:1;transform:none;filter:none;transition:opacity 1.1s var(--ease) calc(var(--i)*70ms + 80ms),transform 1.2s var(--ease) calc(var(--i)*70ms + 80ms),filter 1s var(--ease) calc(var(--i)*70ms + 80ms)}
-#panel.hide #p-inner > *{opacity:0;transform:translateY(-14px);filter:blur(6px);transition:all .45s var(--ease)}
+#panel.hide #p-inner > *{opacity:0;transform:translateY(-14px);filter:blur(6px);transition:opacity .4s var(--ease) calc(var(--i)*15ms),transform .5s var(--ease) calc(var(--i)*15ms),filter .4s var(--ease)}
 .kicker{font:500 10.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:26px;height:1px;background:currentColor;flex:none}
 .title{font:300 clamp(42px,5.2vw,76px)/.98 var(--serif);letter-spacing:-.025em;margin-bottom:22px;font-variation-settings:"opsz" 144}
@@ -199,6 +215,18 @@ body.started #hud{opacity:1}
 #hud b{color:var(--ink);font-weight:500}
 #hud .loc{color:var(--accent)}
 
+/* transit caption */
+#transit{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:26;text-align:center;pointer-events:none;opacity:0;width:min(560px,calc(100vw - 40px));
+  transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+#transit.on{opacity:1;transform:translate(-50%,0)}
+#transit::before{content:"";position:absolute;inset:-40px -80px;z-index:-1;background:radial-gradient(ellipse at center, rgba(2,3,10,.62) 0%, rgba(2,3,10,.3) 45%, transparent 72%)}
+#transit small{display:block;font:500 10px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--accent)}
+#transit b{display:block;margin-top:12px;font:300 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:.06em;color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.7);transition:letter-spacing 2.6s var(--ease)}
+#transit.on b{letter-spacing:-.01em}
+#transit span{display:block;margin-top:10px;font:400 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(237,240,245,.66);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+#transit i{display:block;width:170px;height:1px;margin:18px auto 0;background:rgba(255,255,255,.14);overflow:hidden}
+#transit em{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+
 /* gate */
 #gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(2,3,10,.55),rgba(2,3,10,.96));transition:opacity 1.2s var(--ease),visibility 1.2s}
 #gate.gone{opacity:0;visibility:hidden}
@@ -246,8 +274,8 @@ body.started #hud{opacity:1}
 #panel,.scrim{transition:opacity .45s var(--ease)}
 .touch.inspecting #panel,.touch.inspecting .scrim{opacity:.1}
 .touch #tip{left:14px;right:14px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none;min-width:0;transform:none!important;background:rgba(6,9,19,.94)}
-.touch #hint{display:flex!important;top:calc(60px + env(safe-area-inset-top));left:16px;transform:none;font-size:8.5px;gap:8px;white-space:nowrap}
-.touch body.started:not(.moving) #hint{opacity:.7}
+.touch #hint{display:flex!important;top:calc(62px + env(safe-area-inset-top));left:16px;transform:none;font-size:11.5px;gap:10px;padding:8px 14px}
+.touch body.started:not(.moving) #hint{opacity:1}
 .touch.used #hint{display:none!important}
 @media (max-width:860px){
   .top{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
@@ -281,7 +309,7 @@ body.started #hud{opacity:1}
 <div id="cursor"><i class="d"></i><i class="r"></i></div>
 <div id="tip" aria-hidden="true"></div>
 <div id="labels" aria-hidden="true"></div>
-<div id="hint" aria-hidden="true">Drag to look around <i></i> Hover to inspect <i></i> Click a highlight to travel</div>
+<div id="hint" aria-hidden="true"><span><b>Drag</b> to look around</span><i></i><span><b>Hover</b> to inspect</span><i></i><span><b>Click</b> a highlight to travel</span></div>
 
 <header class="top">
   <a class="brand" href="#" id="home"><span class="brand-mark">SD</span><span><b>Shrivatsa Deshpande</b><small>Security engineer · Space systems</small></span></a>
@@ -300,6 +328,7 @@ body.started #hud{opacity:1}
   <button id="next"><span><small id="next-k">Next stop</small><span id="next-l">Begin</span></span><span class="arr">→</span></button>
   <span class="kbd">or press →</span>
 </div>
+<div id="transit" aria-hidden="true"><small id="tr-k">Now travelling to</small><b id="tr-t"></b><span id="tr-s"></span><i><em id="tr-p"></em></i></div>
 <div id="hud"><span class="ext">Waypoint </span><b id="wp">00</b> / <span id="wpt">08</span><br><span class="loc" id="loc">Edge of the observable universe</span></div>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
@@ -505,7 +534,7 @@ const finePointer = matchMedia('(pointer: fine)').matches;
 const TOUCH = matchMedia('(pointer: coarse)').matches && !finePointer;
 const MOBILE = TOUCH && Math.min(screen.width, screen.height) < 1000;
 const DENS = MOBILE ? .4 : 1;                       // particle density
-if (TOUCH){ document.documentElement.classList.add('touch'); document.getElementById('hint').innerHTML = 'Tap to inspect <i></i> Swipe up for next'; }
+if (TOUCH){ document.documentElement.classList.add('touch'); document.getElementById('hint').innerHTML = '<span><b>Tap</b> to inspect</span><i></i><span><b>Swipe up</b> for next</span>'; }
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 
 /* =====================================================================
@@ -1423,6 +1452,33 @@ function chapterSounds(ch){
   else if (f.gps) loopTimer = setInterval(() => audio.tone(1575, .05, {gain:.008, dest:audio.verb}), 1000);
 }
 
+const TRANSIT = {
+  intro:['The deep field', 'Edge of the observable universe'],
+  roots:['Pune, India', "Origins · The Bishop's School"],
+  vit:['Bhopal, India', 'VIT Bhopal University · 640 km north-east'],
+  bristol:['Bristol, UK', 'University of Bristol · 7,480 km west'],
+  log:['Andromeda Galaxy', 'Experience · 2.5 million light-years'],
+  payloads:['Whirlpool Galaxy', 'Projects · ~31 million light-years'],
+  craft:['NGC 1300', 'Skills · ~61 million light-years'],
+  home:['Low Earth orbit', 'Home · 500 km up'],
+  contact:['Sunrise', 'Contact · night side of Earth']
+};
+const transitEl = $('#transit'), trBar = $('#tr-p'); let trip = null;
+function startTransit(from, to, dur){
+  const [t, sub] = to.diss ? [to.short, `Dissertation · part ${to.diss} of 9`] : (TRANSIT[to.id] || [to.rail, to.loc]);
+  $('#tr-k').textContent = from && from.scene !== to.scene ? 'Jumping to' : to.diss ? 'Next' : 'Now travelling to';
+  $('#tr-t').textContent = t; $('#tr-s').textContent = sub;
+  trip = { t0:performance.now(), dur:dur*1000, shown:false }; trBar.style.transform = 'scaleX(0)';
+}
+function tickTransit(){
+  if (!trip) return;
+  const p = clamp((performance.now() - trip.t0)/trip.dur, 0, 1);
+  trBar.style.transform = `scaleX(${p.toFixed(3)})`;
+  const want = p > .1 && p < .84;
+  if (want !== trip.shown){ trip.shown = want; transitEl.classList.toggle('on', want); }
+}
+function endTransit(){ trip = null; transitEl.classList.remove('on'); }
+
 async function go(target){
   if (busy || target === cur || target == null || target < 0 || target >= CH.length) return;
   busy = true; body.classList.add('moving'); $('#st').textContent = 'In transit';
@@ -1430,6 +1486,15 @@ async function go(target){
   const from = cur >= 0 ? CH[cur] : null, to = CH[target];
   hidePanel();
   const st = STATIONS[to.st];
+  {
+    let est;
+    if (!from || from.scene === to.scene){
+      if (to.scene === 'cosmos') est = rig.pos.distanceTo(st.pos) > 3000 ? 4.4 : 2.8;
+      else if (from && PLACE_OF[from.id] && PLACE_OF[to.id]) est = PLACES[PLACE_OF[from.id]].local.angleTo(PLACES[PLACE_OF[to.id]].local) > .3 ? 4.8 : 3.4;
+      else est = clamp(1.8 + rig.pos.distanceTo(st.pos)*.25, 2.2, 3.6);
+    } else est = to.scene === 'orbit' ? 9.4 : 7.4;
+    startTransit(from, to, est);
+  }
   if (!from || from.scene === to.scene){
     if (to.scene === 'cosmos'){
       const far = rig.pos.distanceTo(st.pos) > 3000;
@@ -1463,6 +1528,7 @@ async function go(target){
     audio.warp(4.4);
     await fly(st, 4.6, { warp:1.1, arc:1000, ease:'out', shape:'out' });
   }
+  endTransit();
   cur = target; applyFx(to); renderPanel(to); updateChrome(target);
   showPanel(); audio.arrive(); audio.render(inner.children.length); chapterSounds(to);
   body.classList.remove('moving'); $('#st').textContent = 'Holding';
@@ -1693,6 +1759,7 @@ addEventListener('resize', () => { finalPass.uniforms.uAspect.value = innerWidth
 
 function frame(){
   const raw = clock.getDelta(), dt = Math.min(raw, .05); time += dt;
+  tickTransit();
   // adaptive quality: step resolution down if frames are consistently slow
   perf.acc += raw; perf.n++;
   if (perf.acc > 2.5){ const avg = perf.acc/perf.n; if (started && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1);
