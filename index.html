@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#02030a; --ink:#edf0f5; --dim:#97a0b2; --faint:#6d778b;
@@ -349,11 +349,15 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
 }
 @media (max-width:420px){ .brand b{display:none} .top-r{gap:10px} }
 
-/* bigger loading readout */
-.ld{display:flex;align-items:center;gap:16px;justify-content:center}
-.ld b{font:300 34px/1 var(--ui);letter-spacing:-.02em;color:var(--ink);min-width:72px;text-align:right}
-.ld-bar{margin:0!important;width:170px}
-.ld span{min-width:150px;text-align:left}
+/* loading readout: outlined words that fill in as the universe loads */
+.ld{margin-top:38px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ld-word{position:relative;font:800 clamp(30px,4.4vw,48px)/1.05 var(--sans);letter-spacing:-.045em;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.ld-word span{display:block;padding:0 .04em}
+.ld-word .o{color:transparent;-webkit-text-stroke:1px rgba(237,240,245,.5)}
+.ld-word .f{position:absolute;inset:0;color:var(--ink);clip-path:inset(-20% 100% -20% 0);transition:clip-path .55s var(--ease),text-shadow 1.2s var(--ease)}
+.ld.done .ld-word .f{clip-path:none!important;text-shadow:0 0 22px rgba(237,240,245,.28)}
+.ld-meta{display:flex;align-items:baseline;gap:12px;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.ld-meta b{font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 
 /* transit caption */
 #transit{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:26;text-align:center;pointer-events:none;opacity:0;width:min(560px,calc(100vw - 40px));
@@ -383,9 +387,6 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
 .gate-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .gate-actions .btn{padding:16px 22px}
 .gate-actions .btn[disabled]{opacity:.35;pointer-events:none}
-.ld{margin-top:34px;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.ld-bar{width:200px;height:1px;background:var(--line);margin:10px auto 0;overflow:hidden}
-.ld-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
 
 /* mobile */
 @media (max-width:860px){
@@ -505,7 +506,10 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
       <button class="btn solid" id="go-sound" disabled>Begin with sound</button>
       <button class="btn" id="go-quiet" disabled>Begin silently</button>
     </div>
-    <div class="ld"><b id="ld-p">0%</b><div class="ld-bar"><i id="ld-b"></i></div><span id="ld-t">Charting the universe</span></div>
+    <div class="ld" id="ld" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading">
+      <div class="ld-word" aria-hidden="true"><span class="o">Ready for departure</span><span class="f" id="ld-f">Ready for departure</span></div>
+      <div class="ld-meta"><b id="ld-p">0%</b><span id="ld-t">Charting the universe</span></div>
+    </div>
   </div>
 </div>
 
@@ -2806,7 +2810,7 @@ addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.set
    LOADING + GATE
    ===================================================================== */
 let loaded = false;
-const setLoad = p => { $('#ld-b').style.transform = `scaleX(${p})`; $('#ld-p').textContent = `${Math.round(p*100)}%`; $('#ld-t').textContent = p >= 1 ? 'Ready for departure' : 'Charting the universe'; };
+const setLoad = p => { const pc = Math.round(p*100); $('#ld-f').style.clipPath = `inset(-20% ${100 - pc}% -20% 0)`; $('#ld-p').textContent = `${pc}%`; $('#ld').setAttribute('aria-valuenow', pc); $('#ld-t').textContent = 'Charting the universe'; };
 manager.onProgress = (u, a, b) => setLoad(.25 + .75*a/b);
 // Warm the GPU up behind the gate: compile every shader and upload every mesh and texture once,
 // so the first jump into the Earth scene doesn't freeze while the browser does it mid-flight.
@@ -2823,7 +2827,7 @@ async function warmScenes(){
 const ready = async () => { if (loaded) return; loaded = true; setLoad(1); $('#ld-t').textContent = 'Preparing the ship';
   await new Promise(r => setTimeout(r, 30)); // let the 100% paint first
   try { await warmScenes(); } catch (e) { console.warn('warm-up skipped', e); }
-  $('#ld-t').textContent = 'Ready for departure'; $('#go-sound').disabled = false; $('#go-quiet').disabled = false; };
+  $('#ld-t').textContent = 'Systems go'; $('#ld').classList.add('done'); $('#go-sound').disabled = false; $('#go-quiet').disabled = false; };
 manager.onLoad = ready;
 setTimeout(ready, 12000); // never block the journey on textures
 setLoad(.2);
