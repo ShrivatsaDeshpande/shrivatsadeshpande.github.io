@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="soc">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shrivatsa Deshpande — A Journey to Low Earth Orbit</title>
-<meta name="description" content="Shrivatsa Deshpande: application security, DevSecOps and small-satellite cybersecurity. A journey from distant galaxies to low Earth orbit.">
+<title>Shrivatsa Deshpande — Security Engineer</title>
+<meta name="description" content="Shrivatsa Deshpande, security engineer: application and API security, DevSecOps and small-satellite cybersecurity. MSc Cyber Security (Distinction), University of Bristol.">
 <meta name="author" content="Shrivatsa Deshpande">
 <meta name="theme-color" content="#02030a">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.shrivatsa.co.uk">
-<meta property="og:title" content="Shrivatsa Deshpande — A Journey to Low Earth Orbit">
+<meta property="og:title" content="Shrivatsa Deshpande — Security Engineer">
 <meta property="og:description" content="Application security, DevSecOps and small-satellite cybersecurity, told as a journey across the universe.">
 <meta property="og:image" content="https://www.shrivatsa.co.uk/assets/images/logo.png">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -49,11 +49,11 @@ body.moving .scrim{opacity:0;transition:opacity 1.4s var(--ease) .2s}
 /* cursor */
 #cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none}
 #cursor i{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
-#cursor .d{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
-#cursor .r{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .3s}
-#cursor.ui .r{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(255,255,255,.08)}
+#cursor .d{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#cursor .r{width:24px;height:24px;margin:-12px 0 0 -12px;border:1px solid rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .3s}
+#cursor.ui .r{width:38px;height:38px;margin:-19px 0 0 -19px;background:rgba(255,255,255,.08)}
 @media (pointer:coarse){#cursor{display:none}}
-body.grabbing #cursor .r{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(255,255,255,.06)}
+body.grabbing #cursor .r{width:32px;height:32px;margin:-16px 0 0 -16px;background:rgba(255,255,255,.06)}
 #tip{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);will-change:transform;
   min-width:190px;max-width:270px;padding:12px 14px 13px;border-radius:12px;background:rgba(5,8,18,.66);border:1px solid var(--line2);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -163,6 +163,47 @@ body.started #rail{opacity:1}
 .proj span{display:block;font-size:13.5px;color:var(--dim);line-height:1.55}
 .proj .nums{display:flex;gap:18px;margin-top:11px;font:400 10.5px var(--mono);color:#ccd3de;letter-spacing:.04em;flex-wrap:wrap}
 .proj .nums i{font-style:normal;color:var(--ink);font-weight:500}
+.proj.hi:hover{transform:none;border-color:var(--line);background:rgba(255,255,255,.025)}
+.proj.hi + .rows{margin-top:10px}
+/* flagship demo: attacker → API → database */
+.xd{margin:18px 0 10px;padding:14px 14px 8px;border:1px solid var(--line2);border-radius:16px;background:rgba(4,6,14,.62);font-family:var(--mono)}
+.xd-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.xd-live{font:500 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
+.xd-live i{flex:none;width:7px;height:7px;border-radius:50%;background:#ff5a5f;box-shadow:0 0 8px #ff5a5f;animation:blink 1.2s infinite}
+.xd.sec .xd-live i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.xd-sw{flex:none;display:flex;align-items:center;gap:8px;padding:6px 9px 6px 11px;border:1px solid var(--line2);border-radius:999px;font:500 9.5px/1 var(--mono);letter-spacing:.1em;color:#ccd3de;transition:border-color .3s}
+.xd-sw:hover{border-color:var(--ink)}
+.xd-sw b{position:relative;width:26px;height:14px;border-radius:999px;background:rgba(255,90,95,.32);transition:background .3s}
+.xd-sw b::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#ff8a8d;transition:transform .35s var(--ease),background .3s}
+.xd-sw em{font-style:normal;min-width:20px;text-align:left;color:#ff8a8d}
+.xd.sec .xd-sw b{background:rgba(93,240,164,.3)}
+.xd.sec .xd-sw b::after{transform:translateX(12px);background:var(--green)}
+.xd.sec .xd-sw em{color:var(--green)}
+.xd-lane{display:flex;align-items:center;gap:8px}
+.xd-node{flex:none;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;font:500 11px/1.2 var(--mono);color:var(--ink);background:rgba(255,255,255,.03);white-space:nowrap;transition:border-color .4s,box-shadow .4s}
+.xd-node small{display:block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.xd-node[data-n=atk]{border-color:rgba(255,90,95,.5)}
+.xd.sec .xd-node[data-n=api]{border-color:rgba(93,240,164,.65);box-shadow:0 0 0 3px rgba(93,240,164,.1)}
+.xd-track{position:relative;flex:1;height:22px;min-width:40px}
+.xd-track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line2)}
+.xd-track.xd-db{flex:0 0 18px;min-width:18px}
+.xd-pk{position:absolute;left:0;top:50%;margin-top:-9px;height:18px;padding:0 7px;border-radius:999px;font:500 9.5px/16px var(--mono);background:rgba(255,180,92,.16);border:1px solid rgba(255,180,92,.6);color:#ffd9a8;white-space:nowrap;will-change:transform}
+.xd-pk.leak{background:rgba(255,90,95,.2);border-color:rgba(255,90,95,.75);color:#ffb7b9}
+.xd-pk.no{background:rgba(93,240,164,.16);border-color:rgba(93,240,164,.75);color:#bfffdc}
+.xd-cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.xd-cnt div{border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.xd-cnt b{display:block;font:300 22px/1 var(--serif);color:var(--ink)}
+.xd-cnt .bad b{color:#ff8a8d}.xd-cnt .good b{color:var(--green)}
+.xd-cnt span{display:block;margin-top:5px;font:400 8.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.xd-log{list-style:none;height:76px;overflow:hidden;font:400 10px/19px var(--mono);color:var(--dim)}
+.xd-log li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:xdIn .35s var(--ease)}
+.xd-log li + li{opacity:.5}
+@keyframes xdIn{from{opacity:0;transform:translateY(-6px)}}
+.xd-log .r{color:#ff8a8d}.xd-log .g{color:var(--green)}.xd-log .a{color:var(--amber)}
+.pipe.xs li{margin-bottom:10px}
+.pipe.xs li:not(:last-child)::after{content:none}
+.pipe.xs li:nth-child(2) em{color:var(--amber)}
+@media (max-width:560px){ .xd-node[data-n=db], .xd-track.xd-db{display:none} .xd-node{padding:7px 8px;font-size:10px} }
 .pipe{list-style:none;display:grid;gap:0;margin:8px 0}
 .pipe li{position:relative;padding:12px 14px 12px 44px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);margin-bottom:22px}
 .pipe li:last-child{margin-bottom:0;border-color:color-mix(in srgb,var(--green) 45%,transparent)}
@@ -439,6 +480,59 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
   .gate-actions .btn{padding:15px 18px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* =====================================================================
+   THEME: mission control (security operations centre in orbit)
+   ===================================================================== */
+html.soc{--serif:"Space Grotesk","Inter Tight",system-ui,sans-serif;--amber:#ffb45c;--line:rgba(127,223,255,.12);--line2:rgba(127,223,255,.26)}
+html.soc ::selection{background:var(--cyan);color:#000}
+html.soc .title{font:500 clamp(38px,4.5vw,66px)/1.02 var(--serif);letter-spacing:-.04em;font-variation-settings:normal}
+html.soc .title em{font-style:normal;color:var(--accent)}
+html.soc .kicker{letter-spacing:.16em;gap:10px;flex-wrap:wrap}
+html.soc .kicker::before{width:8px!important;height:8px;border:1px solid currentColor;background:none;transform:rotate(45deg)}
+html.soc .kicker .wp{color:var(--ink)}
+html.soc .kicker .stt{margin-left:4px;padding:4px 9px 4px 8px;border:1px solid currentColor;border-radius:999px;font-size:9.5px;letter-spacing:.14em;display:inline-flex;align-items:center;gap:6px}
+html.soc .kicker .stt::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+html.soc .kicker .stt.r::before{animation:blink 1s infinite}
+/* instrument framing: corner brackets around the reading panel */
+html.soc #panel::before{content:"";position:absolute;inset:-4px -26px -4px -24px;pointer-events:none;opacity:.55;
+  background:linear-gradient(var(--accent),var(--accent)) 0 0/16px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/1px 16px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) 100% 0/16px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 0/1px 16px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) 0 100%/16px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 100%/1px 16px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) 100% 100%/16px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/1px 16px no-repeat;
+  transition:opacity .6s var(--ease)}
+html.soc body.moving #panel::before{opacity:0}
+/* squared-off instruments instead of soft pills */
+html.soc :is(.stats div,.proj,.pipe li,.rq li,.uplink a,.xd,.ex-card,#tip,#console,#ask){border-radius:12px}
+html.soc :is(.xd-cnt div,.xd-node){border-radius:8px}
+html.soc :is(.stats div,.proj,.pipe li,.rq li,.xd,.xd-cnt div){background:rgba(6,14,24,.55);border-color:var(--line)}
+html.soc .stats b,html.soc .xd-cnt b{font-weight:500;letter-spacing:-.02em}
+html.soc .stats b.sm{font-size:21px}
+html.soc .proj b{font-weight:500;letter-spacing:-.02em;font-size:21px}
+html.soc .pipe li::before{font:500 13px/1 var(--mono);font-style:normal;content:"0" attr(data-n)}
+html.soc .tags li{font-size:10.5px;letter-spacing:.04em}
+html.soc .c h4{color:var(--cyan)}
+html.soc .c h4::before{content:"//";color:var(--faint)}
+html.soc #rail button .dot{border-radius:1px;transform:rotate(45deg) scale(.82)}
+html.soc #rail::before{background:var(--line2)}
+html.soc .brand-mark::after{border-color:rgba(127,223,255,.5)}
+html.soc #transit b{font-weight:500;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(24px,2.8vw,38px)}
+html.soc .gate-box h1{font-weight:500;letter-spacing:-.035em}
+html.soc .gate-box h1 em{font-style:normal;color:var(--cyan)}
+html.soc #tip b{font-weight:500}
+/* screen furniture: viewport brackets, faint grid, mission clock */
+#soc-frame,#soc-grid,#soc-line{display:none}
+html.soc #soc-frame{display:block;position:fixed;inset:14px;z-index:3;pointer-events:none;opacity:.5;
+  background:linear-gradient(var(--line2),var(--line2)) 0 0/22px 1px no-repeat,linear-gradient(var(--line2),var(--line2)) 0 0/1px 22px no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 100% 0/22px 1px no-repeat,linear-gradient(var(--line2),var(--line2)) 100% 0/1px 22px no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 0 100%/22px 1px no-repeat,linear-gradient(var(--line2),var(--line2)) 0 100%/1px 22px no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 100% 100%/22px 1px no-repeat,linear-gradient(var(--line2),var(--line2)) 100% 100%/1px 22px no-repeat}
+html.soc #soc-grid{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background:linear-gradient(rgba(127,223,255,.05) 1px,transparent 1px) 0 0/88px 88px,linear-gradient(90deg,rgba(127,223,255,.05) 1px,transparent 1px) 0 0/88px 88px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 62% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 75% 70% at 62% 50%,transparent 35%,#000 100%)}
+html.soc #soc-line{display:block;margin-top:2px}
+html.soc #soc-line b{color:var(--accent)}
+@media (max-width:860px){ html.soc #soc-frame,html.soc #soc-grid,html.soc #soc-line{display:none} html.soc #panel::before{display:none} }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -446,6 +540,7 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
 <canvas id="scene" aria-hidden="true"></canvas>
 <canvas id="snap" aria-hidden="true"></canvas>
 <div class="scrim"></div>
+<div id="soc-grid" aria-hidden="true"></div><div id="soc-frame" aria-hidden="true"></div>
 <div id="flash"></div>
 
 <div id="cursor"><i class="d"></i><i class="r"></i></div>
@@ -496,7 +591,7 @@ body.ak-open #ask{opacity:1;transform:none;pointer-events:auto}
     <div class="ex-row ex-search"><form id="ex-form" role="search"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input id="ex-q" type="search" placeholder="Search the universe: Andromeda, the Sun, Bristol…" autocomplete="off" aria-label="Search for a destination"><button type="submit">Fly there</button></form><button class="ex-close" id="ex-close">Back to the story</button></div>
   </div>
 </section>
-<div id="hud"><span class="ext">Waypoint </span><b id="wp">00</b> / <span id="wpt">08</span><br><span class="loc" id="loc">Edge of the observable universe</span></div>
+<div id="hud"><span class="ext">Waypoint </span><b id="wp">00</b> / <span id="wpt">08</span><br><span class="loc" id="loc">Edge of the observable universe</span><span id="soc-line"><span id="soc-t">T+ 00:00:00</span> · Link <b>encrypted</b> · Threat <b id="soc-th">low</b></span></div>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-box">
@@ -529,6 +624,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 /* =====================================================================
    CONTACT — public email and downloadable documents
    ===================================================================== */
+// mission-control theme (class set on <html>)
+const SOC = document.documentElement.classList.contains('soc');
 const CONTACT_EMAIL = 'shrivatsadeshpande11@gmail.com';
 const CV_PDF = 'assets/docs/Shrivatsa_Deshpande_CV.pdf';
 const THESIS_PDF = 'assets/docs/Shrivatsa_Deshpande_MSc_Dissertation.pdf';
@@ -543,49 +640,57 @@ const CH = [
 { id:'intro', rail:'Hello', scene:'cosmos', st:'intro', loc:'Edge of the observable universe', mood:'cosmos', accent:'#ffb45c',
   html:`<p class="kicker">Waypoint 00 · Deep field</p>
   <h2 class="title">Hello, I'm <em>Shrivatsa.</em></h2>
-  <p class="lead">A security engineer working on application security, DevSecOps and space systems.</p>
-  <p>Every system has a story. Mine starts on Earth, travels out to three real galaxies for my experience, projects and skills, and comes home to the orbit where my research lives.</p>
-  <div class="stats"><div><b>12+</b><span>Months in industry</span></div><div><b>3</b><span>Internships</span></div><div><b>6+</b><span>Certifications</span></div></div>`},
+  <p class="lead">A security engineer. I find the ways software can be broken into, then build the defences that stop it, across application security, DevSecOps and space systems.</p>
+  <p>This journey starts on Earth, travels out to four real galaxies for my flagship project, experience, projects and skills, and comes home to the orbit where my research lives.</p>
+  <div class="stats"><div><b>15</b><span>Web vulnerabilities fixed</span></div><div><b>500+</b><span>Web threats blocked</span></div><div><b class="sm">CEH</b><span>Certified Ethical Hacker</span></div></div>`},
 { id:'roots', rail:'Origins', scene:'orbit', st:'roots', loc:'Pune, India · 18.52° N 73.86° E', mood:'home', accent:'#ffb45c', fx:{ pins:1 },
   html:`<p class="kicker">Waypoint 01 · Pune, India</p>
   <h2 class="title">Where it all <em>began.</em></h2>
   <p class="lead">Every mission has a launch site. Mine was Pune, India, at <strong>The Bishop's School</strong>.</p>
   <p>That is where I started asking how things work, and soon after, how they break.</p>
-  <div class="stats" style="--n:2"><div><b class="sm">18.52° N</b><span>Latitude</span></div><div><b class="sm">73.86° E</b><span>Longitude</span></div></div>
+  <h4>Back in Pune · AI Intern, Pragmatic Techsoft · Dec 24 – Jun 25</h4>
+  <p>I built AI tools, Odoo ERP models and the whole <strong>AI Viz Lab</strong>, a hands-on AI lab for students, wiring six providers' APIs behind it, including Vidya, a talking tutor with a voice and a lip-synced face.</p>
+  <ul class="tags"><li>Gemini</li><li>OpenAI</li><li>Anthropic</li><li>fal.ai</li><li>ElevenLabs</li><li>Simli</li></ul>
+  <div class="links"><a class="btn" href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See AI Viz Lab ↗</a></div>
   <p class="note"><span class="m-desk">Drag the globe to look around, and hover over the glowing pins.</span><span class="m-touch">Swipe sideways to turn the globe, and tap the glowing pins.</span></p>`},
-{ id:'aipune', rail:'AI Intern', scene:'orbit', st:'aipune', loc:'Pune, India · Pragmatic Techsoft', mood:'home', accent:'#c9a6ff', fx:{ pins:1 },
-  html:`<p class="kicker">Waypoint 02 · Pune, India</p>
-  <h2 class="title">Building with <em>AI.</em></h2>
-  <p class="lead">Back in Pune, I joined <strong>Pragmatic Techsoft</strong> as an <strong>AI Intern</strong>, building real products with their teams.</p>
-  <div class="rows">
-    <div><span class="k">AI models</span><div><b>AI-powered tools</b><span>Built AI models and tools with API integrations and prompt workflows, and automated real-time data processing, cutting manual intervention by 50%.</span></div></div>
-    <div><span class="k">ERP</span><div><b>Odoo ERP models</b><span>Built Odoo models for the company's ERP solutions.</span></div></div>
-    <div><span class="k">EdTech</span><div><b>AI Viz Lab · EduAI Hub</b><span>In the EdTech department I built the whole lab, a place for students to explore AI hands-on, with every tool in it: music generation, image-to-video, a code helper, a language tutor, text-to-image, and Vidya, a talking AI tutor with a voice and lip-synced face.</span></div></div>
-  </div>
-  <h4>APIs I integrated</h4>
-  <ul class="tags"><li>Gemini</li><li>OpenAI</li><li>Anthropic</li><li>fal.ai</li><li>ElevenLabs · Vidya's voice</li><li>Simli · lip-sync</li></ul>
-  <div class="stats"><div><b class="sm">7 months</b><span>Dec 2024 – Jun 2025</span></div><div><b class="sm">−50%</b><span>Manual work</span></div><div><b>3</b><span>Product areas</span></div></div>
-  <div class="links"><a class="btn" href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See AI Viz Lab ↗</a></div>`},
 { id:'bristol', rail:'Bristol', scene:'orbit', st:'bristol', loc:'Bristol, United Kingdom · 51.45° N 2.59° W', mood:'secure', accent:'#5df0a4', fx:{ pins:1, route:1 },
-  html:`<p class="kicker">Waypoint 03 · Bristol, United Kingdom</p>
+  html:`<p class="kicker">Waypoint 02 · Bristol, United Kingdom</p>
   <h2 class="title">7,480 km west, <em>to Bristol.</em></h2>
   <p class="lead">After a B.Tech in Computer Science at VIT Bhopal University, I came to the UK for an <strong>MSc in Cyber Security (Software Security)</strong> at the <strong>University of Bristol</strong>, and graduated with a <strong>Distinction</strong>.</p>
-  <p>My dissertation pointed me back at the sky, at the flight software of a small satellite. We'll return to it at the end. First, the experience I picked up along the way.</p>
+  <p>My dissertation pointed me back at the sky, at the flight software of a small satellite. We'll return to it at the end. First, the project I'm proudest of.</p>
   <div class="stats"><div><b class="sm">Distinction</b><span>MSc Cyber Security</span></div><div><b class="sm">7,480 km</b><span>Pune to Bristol</span></div><div><b class="sm">NOS3</b><span>CubeSat dissertation</span></div></div>`},
+{ id:'exfil', rail:'Flagship', scene:'cosmos', st:'g5', loc:'Pinwheel Galaxy · M101 · ~21 million light-years', mood:'cosmos', accent:'#ff7a5c', demo:'exfil',
+  html:`<p class="kicker">Waypoint 03 · Flagship · Pinwheel, M101</p>
+  <h2 class="title">Catching data <em>on its way out.</em></h2>
+  <p class="lead">The <strong>Data Exfiltration Detection Pipeline</strong>: an API security lab that attacks a customer-records API, detects the theft in its logs, then shuts the hole.</p>
+  <div class="xd" id="xd" aria-label="Animated demo: an attacker requests other users' records">
+    <div class="xd-top"><span class="xd-live"><i></i>Live demo · synthetic data</span><button class="xd-sw" id="xd-sw" aria-pressed="false"><span>SECURE_MODE</span><b></b><em>off</em></button></div>
+    <div class="xd-lane"><span class="xd-node" data-n="atk"><small>Attacker</small>user 66</span><span class="xd-track" id="xd-track"></span><span class="xd-node" data-n="api"><small>FastAPI</small>/records/{id}</span><span class="xd-track xd-db"></span><span class="xd-node" data-n="db"><small>SQLite</small>customers</span></div>
+    <div class="xd-cnt"><div class="bad"><b id="xd-ok">0</b><span>Reads leaked</span></div><div class="good"><b id="xd-no">0</b><span>Reads denied</span></div><div><b id="xd-al">0</b><span>Alerts raised</span></div></div>
+    <ol class="xd-log" id="xd-log"></ol>
+  </div>
+  <ul class="pipe xs">
+    <li data-n="1"><em>attack</em><b>Broken Object Level Authorization</b><span>OWASP API1. Change the ID in /records/{id} and read customers you don't own. Bulk and repeated exports pull data out at scale.</span></li>
+    <li data-n="2"><em>detect</em><b>Three detection rules over the access logs</b><span>High-volume export · repeated export · denied access</span></li>
+    <li data-n="3"><b>Fix: ownership checks</b><span>Secure mode checks who owns each record and logs every refusal.</span></li>
+  </ul>
+  <div class="stats"><div class="bad"><b class="sm">15 / 15</b><span>Unauthorised reads · vulnerable</span></div><div class="good"><b class="sm">15 / 15</b><span>Blocked · secure mode</span></div><div><b class="sm">3</b><span>Detection rules</span></div></div>
+  <h4>Team project · my part</h4>
+  <p>I built the FastAPI backend and routes, the synthetic data and seeding, the BOLA and export attack scripts, the detection rules and reporting, and the tests.</p>
+  <ul class="tags"><li>FastAPI</li><li>SQLite · SQLAlchemy</li><li>pandas</li><li>pytest</li><li>GitHub Actions CI</li><li>Tableau</li></ul>
+  <div class="links"><a class="btn solid" href="https://data-exfiltration-detection-pipelin.vercel.app" target="_blank" rel="noopener">Live dashboard ↗</a><a class="btn" href="${GH}/Data-Exfiltration-Detection-Pipeline" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+  <p class="note">Runs in a local lab on synthetic customer data made with Faker. No real personal data.</p>`},
 { id:'log', rail:'Experience', scene:'cosmos', st:'g1', loc:'Andromeda Galaxy · M31 · 2.5 million light-years', mood:'cosmos', accent:'#c9a6ff',
   html:`<p class="kicker">Waypoint 04 · Andromeda Galaxy, M31</p>
   <h2 class="title">Flight <em>log.</em></h2>
-  <p>Andromeda is our nearest large neighbour, 2.5 million light-years away. Here is the experience that taught me how security holds up in production.</p>
-  <div class="rows">
-    <div><span class="k">Dec 24 — Jun 25</span><div><b>AI Intern · Pragmatic Techsoft, Pune</b><span>Built AI tools with API integrations and prompt workflows, and automated real-time data processing, cutting manual intervention by 50%.</span></div></div>
-    <div><span class="k">Aug — Sep 24</span><div><b>Cybersecurity Intern · The Red Users</b><span>Found and fixed 15 web vulnerabilities (attack surface −30%), deployed intrusion detection that stopped 500+ web threats, ran incident response.</span></div></div>
-    <div><span class="k">Dec 23 — Feb 24</span><div><b>Cybersecurity Intern · Intrainz Edu Tech</b><span>Risk assessments that mitigated 15 critical risks, intrusion-detection rollout, and incident response cut to a six-hour average.</span></div></div>
-  </div>`},
+  <p>Andromeda is our nearest large neighbour, 2.5 million light-years away. Here is the security work that taught me how defences hold up in production.</p>
+  <div class="proj hi"><span class="m">Aug — Sep 24 · Cybersecurity Intern</span><b>The Red Users</b><span>Found and fixed web vulnerabilities, deployed intrusion detection, and ran incident response when attacks landed.</span><span class="nums"><span><i>15</i> vulnerabilities fixed</span><span><i>−30%</i> attack surface</span><span><i>500+</i> threats stopped</span><span><i>−75%</i> breach impact</span></span></div>
+  <div class="proj hi"><span class="m">Dec 23 — Feb 24 · Cybersecurity Intern</span><b>Intrainz Edu Tech</b><span>Risk assessments, an intrusion-detection rollout and a faster incident-response process.</span><span class="nums"><span><i>15</i> critical risks mitigated</span><span><i>500+</i> threats caught</span><span><i>6 h</i> average response</span></span></div>
+  <div class="rows"><div><span class="k">Dec 24 — Jun 25</span><div><b>AI Intern · Pragmatic Techsoft, Pune</b><span>AI tools, Odoo ERP models and the AI Viz Lab. Covered back in Pune.</span></div></div></div>`},
 { id:'payloads', rail:'Projects', scene:'cosmos', st:'g2', loc:'Whirlpool Galaxy · M51 · ~31 million light-years', mood:'cosmos', accent:'#ff7aa8',
   html:`<p class="kicker">Waypoint 05 · Whirlpool Galaxy, M51</p>
-  <h2 class="title">Things I've <em>built.</em></h2>
-  <p>The Whirlpool's arms are crowded with newborn stars. These are the things I've built.</p>
-  <a class="proj" href="${GH}/data-exfiltration-detection-pipeline" target="_blank" rel="noopener"><span class="m">API security lab · FastAPI</span><b>Data Exfiltration Detection Pipeline <span>↗</span></b><span>Vulnerable vs. secure REST APIs, Broken Object Level Authorization, and rule-based detection of multi-user data harvesting.</span><span class="nums"><span><i>1,000+</i> calls simulated</span><span><i>100%</i> IDOR blocked</span><span><i>API1 · API5 · API8</i></span></span></a>
+  <h2 class="title">More things <em>I've built.</em></h2>
+  <p>The Whirlpool's arms are crowded with newborn stars. Beyond the flagship, these are the systems I've built and hardened.</p>
   <a class="proj" href="${GH}/aws-secure-iac-platform" target="_blank" rel="noopener"><span class="m">Cloud security · Terraform</span><b>AWS Secure IaC Platform <span>↗</span></b><span>Hardened multi-tier AWS in Terraform with Checkov gates in GitHub Actions and explicit threat modelling.</span><span class="nums"><span><i>26</i> resources</span><span><i>47</i> policies</span><span><i>0</i> high-severity findings</span></span></a>
   <a class="proj" href="${GH}/SSA-LAB" target="_blank" rel="noopener"><span class="m">Software security · C++ / Python</span><b>SSA-LAB Security Suite <span>↗</span></b><span>Buffer overflows, memory safety, access-control matrices and cryptographic handshakes.</span></a>
   <a class="proj" href="${GH}" target="_blank" rel="noopener"><span class="m">More on GitHub</span><b>Password Vault · AI Code Assistant · Podcast Plus <span>↗</span></b><span>Key stretching and clipboard zeroisation, prompt-injection safeguards, and secure streaming APIs.</span></a>`},
@@ -687,6 +792,7 @@ const CH = [
   html:`<p class="kicker">Waypoint 08 · Sunrise</p>
   <h2 class="title">Open a <em>channel.</em></h2>
   <p class="lead">Need someone to secure your APIs, pipelines or cloud, or to think hard about spacecraft? Send a transmission.</p>
+  <p class="note">This site practises what it preaches: a strict Content Security Policy, HSTS and a <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
   <div class="uplink">
     ${emailCard}
     <a href="${LI}" target="_blank" rel="noopener"><span><small>LinkedIn</small><b>shrivatsa-deshpande11</b></span><span>↗</span></a>
@@ -702,7 +808,7 @@ const CH = [
 ];
 const IDX = Object.fromEntries(CH.map((c,i) => [c.id, i]));
 const MAIN = CH.filter(c => !c.diss || c.diss === 1); // rail entries
-const WAYPOINTS = ['intro','roots','aipune','bristol','log','payloads','craft','home','contact'];
+const WAYPOINTS = ['intro','roots','bristol','exfil','log','payloads','craft','home','contact'];
 
 const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
@@ -1560,7 +1666,7 @@ function launchComet(fromKey, toKey){
   const A = PLACES[fromKey], Bp = PLACES[toKey];
   comet.path = gcPath(A.local, Bp.local, A.local.angleTo(Bp.local) > .3 ? .1 : .025); comet.t = 0; comet.len = A.local.angleTo(Bp.local) > .3 ? .22 : .45;
 }
-const PLACE_OF = { roots:'pune', aipune:'pune', bristol:'bristol' };
+const PLACE_OF = { roots:'pune', bristol:'bristol' };
 const arc1 = routeArc(PLACES.pune.local, PLACES.bristol.local, .09, '#5df0a4'); pinGroup.add(arc1);
 
 const moon = new THREE.Mesh(new THREE.SphereGeometry(.27, 64, 64), new THREE.MeshStandardMaterial({ map:tMoon, bumpMap:tMoon, bumpScale:1.2, roughness:1 }));
@@ -1865,17 +1971,18 @@ const gw = k => galaxies[k].position;
 const perpSun = SUN.clone().cross(V(0,1,0)).normalize();
 const contactPos = SUN.clone().multiplyScalar(-2.9).add(perpSun.clone().multiplyScalar(1.8)).add(V(0,.6,0));
 const geo = (lat, lon, r) => latLon(lat, lon, r).applyQuaternion(earthFrame.quaternion);
+const STATIONS_TOWARD_INTRO = V(400, 2200, 9500).sub(gw('m101')).setLength(2500).add(V(-500, 300, 0)).setLength(2500);
 const STATIONS = {
   intro:{ pos:V(400, 2200, 9500), look:V(-600, 0, -8000), drift:120 },
   g1:{ pos:gw('g1').clone().add(V(700, 900, 1750).setLength(2350)), look:gw('g1').clone().add(V(-60, -40, 0)), drift:30 },
   g2:{ pos:gw('g2').clone().add(V(-700, 1100, 1500).setLength(2450)), look:gw('g2').clone().add(V(-40, 0, 0)), drift:25 },
   g3:{ pos:gw('g3').clone().add(V(700, 250, 1450).setLength(2600)), look:gw('g3').clone().add(V(-60, 0, 0)), drift:25 },
   g4:{ pos:gw('g4').clone().add(V(-450, 300, 1350)), look:gw('g4').clone().add(V(-60, 0, 0)), drift:35 },
+  g5:{ pos:gw('m101').clone().add(STATIONS_TOWARD_INTRO), look:gw('m101').clone().add(V(-70, 0, 0)), drift:25 },
   mw:{ pos:gw('mw').clone().add(V(-200, 1200, 1700)), look:gw('mw'), drift:0 },
   mwDive:{ pos:gw('mw').clone().add(V(420, 30, 360)), look:gw('mw').clone().add(V(900, 0, 900)), drift:0 },
   orbitFar:{ pos:V(4, 6, 60), look:ORIGIN, drift:0 },
-  roots:{ pos:geo(4, 62, 2.9), look:geo(19, 76, .5), drift:.02, globe:1 },
-  aipune:{ pos:geo(24, 88, 1.9), look:geo(18.5, 74, .8), drift:.015, globe:1 },
+  roots:{ pos:geo(24, 88, 1.9), look:geo(18.5, 74, .8), drift:.015, globe:1 }, // Earth sits right of the text
   bristol:{ pos:geo(28, 26, 3.25), look:geo(36, 22, .3), drift:.03, globe:1 },
   home:{ pos:V(1.1, 1.05, 3.3), look:V(.15, .1, 0), drift:.04, globe:1 },
   d1:{ pos:at(SAT_POS, .05, .12, .035), look:at(SAT_POS, -.01, -.02, 0), drift:.004 },
@@ -1894,7 +2001,7 @@ const STATIONS = {
 ['g1','g2','g3'].forEach(k => galaxies[k].lookAt(STATIONS[k].pos));
 // Andromeda is seen at 77°: tilt its rebuilt disk so the story view matches the photograph
 { const d = PHOTO.m31; galaxies.g1.rotateZ(-d.pa*Math.PI/180); galaxies.g1.rotateX(Math.acos(d.q)); }
-['g4','m101'].forEach(k => galaxies[k].lookAt(STATIONS.intro.pos));
+galaxies.g4.lookAt(STATIONS.intro.pos); galaxies.m101.lookAt(STATIONS.g5.pos);
 
 /* =====================================================================
    CAMERA RIG + TRAVEL
@@ -1936,7 +2043,7 @@ function applyFx(ch){
   const f = ch.fx || {};
   fxTarget = { beam: f.beam ? 1 : 0, pk: (f.packets || f.packetsOk) ? 1 : 0, gps: f.gps ? 1 : 0, spoof: f.spoof ? 1 : 0, red: f.inside ? 1 : 0, shield: f.shield ? 1 : 0, wobble: f.wobble ? 1 : 0,
     pins: f.pins ? 1 : 0, r1: f.route >= 1 ? 1 : 0, r2: f.route >= 2 ? 1 : 0,
-    debris: ['d1','d6','d7'].includes(ch.id) ? .45 : ['roots','aipune','bristol'].includes(ch.id) ? .2 : 1 };
+    debris: ['d1','d6','d7'].includes(ch.id) ? .45 : ['roots','bristol'].includes(ch.id) ? .2 : 1 };
   if (f.beam) fxC.beam.set(f.beam);
   if (f.packets) fxC.pk.set(f.packets);
   if (f.packetsOk) fxC.pk.set('#5df0a4');
@@ -1950,9 +2057,89 @@ let cur = -1, busy = false, started = false, loopTimer = null;
 rail.innerHTML = MAIN.map(c => `<button data-go="${c.id}"><span class="dot"></span><span class="lbl">${c.rail}${c.diss ? ' <span class="sub" id="dsub"></span>' : ''}</span></button>`).join('');
 
 function renderPanel(ch){
+  stopDemo();
   inner.innerHTML = ch.html;
   [...inner.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
   inner.scrollTop = 0;
+  if (SOC) socKicker(ch);
+  if (ch.demo === 'exfil') startDemo();
+}
+/* mission-control theme: each stop reports a status, and the accent follows it */
+const SOC_COL = { r:'#ff5a5f', g:'#5df0a4', c:'#7fdfff' };
+const socStatus = ch => ch.id === 'exfil' ? ['Contained', 'g'] : ch.id === 'contact' ? ['Channel open', 'g'] : ch.mood === 'tense' ? ['Under attack', 'r']
+  : ch.mood === 'secure' ? ['Secured', 'g'] : ch.diss ? ['Assessing', 'c'] : ['Nominal', 'c'];
+function socKicker(ch){
+  const k = inner.querySelector('.kicker'); if (!k) return;
+  const t = k.textContent, m = t.match(/^Waypoint (\d+) · (.*)$/), d = t.match(/^Dissertation · (\d+) of (\d+) · (.*)$/);
+  const tag = document.createElement('span'); tag.className = 'wp';
+  if (m){ tag.textContent = `[WP-${m[1]}]`; k.textContent = ' ' + m[2]; k.prepend(tag); }
+  else if (d){ tag.textContent = `[DS-${d[1].padStart(2, '0')}/${d[2].padStart(2, '0')}]`; k.textContent = ' ' + d[3]; k.prepend(tag); }
+  const [label, c] = socStatus(ch), st = document.createElement('span'); st.className = 'stt ' + c; st.textContent = label; k.append(st);
+}
+let socT0 = 0;
+if (SOC) setInterval(() => {
+  if (!started) return; if (!socT0) socT0 = performance.now();
+  const s = Math.floor((performance.now() - socT0)/1000), p = n => String(n).padStart(2, '0');
+  $('#soc-t').textContent = `T+ ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`;
+}, 1000);
+/* flagship demo: an attacker walks record IDs; vulnerable mode leaks each record,
+   secure mode refuses them, and the detection rules raise alerts */
+const xd = { run:0, manual:null };
+function stopDemo(){ xd.run++; }
+function startDemo(){
+  const root = $('#xd'); if (!root) return;
+  const tok = ++xd.run, alive = () => tok === xd.run && root.isConnected;
+  const track = $('#xd-track'), sw = $('#xd-sw'), log = $('#xd-log'), cOk = $('#xd-ok'), cNo = $('#xd-no'), cAl = $('#xd-al');
+  const nap = ms => new Promise(r => setTimeout(r, ms));
+  const blip = (f, type, g) => { if (audio.on) audio.tone(f, .04, { type, gain:g }); };
+  const bump = el => { el.textContent = +el.textContent + 1; };
+  const line = (html) => { const li = document.createElement('li'); li.innerHTML = html; log.prepend(li); while (log.children.length > 4) log.lastChild.remove(); };
+  const setMode = sec => { root.classList.toggle('sec', sec); sw.setAttribute('aria-pressed', String(sec)); sw.querySelector('em').textContent = sec ? 'on' : 'off'; };
+  const reset = () => { cOk.textContent = cNo.textContent = cAl.textContent = '0'; log.innerHTML = ''; };
+  function shot(id, sec){
+    const pk = document.createElement('span'); pk.className = 'xd-pk'; pk.textContent = '#' + id; track.appendChild(pk);
+    const end = Math.max(0, track.clientWidth - pk.offsetWidth);
+    pk.animate([{ transform:'translateX(0)' }, { transform:`translateX(${end}px)` }], { duration:480, easing:'cubic-bezier(.3,.1,.3,1)', fill:'forwards' }).onfinish = () => {
+      if (!alive()){ pk.remove(); return; }
+      if (sec){
+        pk.classList.add('no'); pk.textContent = '403'; bump(cNo); blip(520, 'triangle', .012);
+        line(`<b class="g">403</b> GET /records/${id} · not the owner · logged`);
+        pk.animate([{ opacity:1, transform:`translateX(${end}px)` }, { opacity:0, transform:`translateX(${end - 26}px)` }], { duration:520, fill:'forwards' }).onfinish = () => pk.remove();
+      } else {
+        pk.classList.add('leak'); pk.textContent = (track.clientWidth < 200 ? '#' : 'record ') + id; bump(cOk); blip(2600, 'square', .004);
+        line(`<b class="r">200</b> GET /records/${id} · owner ${(id*37)%90 + 10} · <span class="r">leaked</span>`);
+        const back = Math.max(0, track.clientWidth - pk.offsetWidth);
+        pk.animate([{ transform:`translateX(${back}px)` }, { transform:'translateX(0)' }], { duration:560, easing:'cubic-bezier(.4,0,.6,1)', fill:'forwards' }).onfinish = () => pk.remove();
+      }
+    };
+  }
+  async function phase(sec){
+    setMode(sec);
+    if (sec && audio.on) audio.secure();
+    for (let k = 0; k < 15; k++){
+      if (!alive()) return;
+      shot(101 + k, sec);
+      if (sec && k === 3){ await nap(500); if (!alive()) return; bump(cAl); line(`<b class="a">ALERT</b> denied_access · user 66 · probing other users' records`); }
+      await nap(sec ? 300 : 340);
+    }
+    if (sec) return;
+    await nap(700); if (!alive()) return;
+    line(`<b class="r">200</b> POST /export · 250 rows`); await nap(450); if (!alive()) return;
+    bump(cAl); line(`<b class="a">ALERT</b> high_volume_export · user 66 · 250 rows`); if (audio.on) audio.alarm();
+    await nap(700); if (!alive()) return;
+    line(`<b class="r">200</b> POST /export ×3 · same user`); await nap(450); if (!alive()) return;
+    bump(cAl); line(`<b class="a">ALERT</b> repeated_export · user 66 · 3 exports`);
+  }
+  sw.onclick = () => { xd.manual = !root.classList.contains('sec'); startDemo(); };
+  setMode(xd.manual === true);
+  (async () => {
+    await nap(xd.manual === null ? 1100 : 150);
+    while (alive()){
+      reset();
+      if (xd.manual === null){ await phase(false); await nap(1400); if (!alive()) return; await phase(true); await nap(3200); }
+      else { await phase(xd.manual); await nap(2600); }
+    }
+  })();
 }
 function nextOf(i){
   const ch = CH[i];
@@ -1962,7 +2149,9 @@ function nextOf(i){
 }
 function updateChrome(i){
   const ch = CH[i];
-  document.documentElement.style.setProperty('--accent', ch.accent);
+  const soc = SOC && socStatus(ch);
+  document.documentElement.style.setProperty('--accent', soc ? SOC_COL[soc[1]] : ch.accent);
+  if (soc) $('#soc-th').textContent = soc[1] === 'r' ? 'severe' : 'low';
   body.classList.toggle('wide', !!ch.wide);
   const railId = ch.diss ? 'd1' : ch.id;
   const ri = MAIN.findIndex(c => c.id === railId);
@@ -1975,7 +2164,7 @@ function updateChrome(i){
   $('#prev').hidden = i === 0;
   if (n === null){ $('#next-k').textContent = 'Journey complete'; $('#next-l').textContent = 'Travel again'; }
   else if (ch.id === 'intro'){ $('#next-k').textContent = 'Descend to Earth'; $('#next-l').textContent = 'Where it began'; }
-  else if (ch.id === 'bristol'){ $('#next-k').textContent = 'Warp to'; $('#next-l').textContent = 'Andromeda · Experience'; }
+  else if (ch.id === 'bristol'){ $('#next-k').textContent = 'Warp to'; $('#next-l').textContent = 'Pinwheel · Flagship project'; }
   else if (ch.id === 'craft'){ $('#next-k').textContent = 'Final jump'; $('#next-l').textContent = 'Home · Earth orbit'; }
   else if (ch.id === 'home'){ $('#next-k').textContent = 'Or skip to'; $('#next-l').textContent = 'Contact'; }
   else { const nc = CH[n]; $('#next-k').textContent = nc.diss ? `Dissertation · ${nc.diss} of 9` : 'Next stop'; $('#next-l').textContent = nc.diss ? nc.short : nc.rail; }
@@ -1998,8 +2187,8 @@ function chapterSounds(ch){
 const TRANSIT = {
   intro:['The deep field', 'Edge of the observable universe'],
   roots:['Pune, India', "Origins · The Bishop's School"],
-  aipune:['Pune, India', 'AI Intern · Pragmatic Techsoft'],
   bristol:['Bristol, UK', 'University of Bristol · 7,480 km west'],
+  exfil:['Pinwheel Galaxy', 'Flagship project · ~21 million light-years'],
   log:['Andromeda Galaxy', 'Experience · 2.5 million light-years'],
   payloads:['Whirlpool Galaxy', 'Projects · ~31 million light-years'],
   craft:['NGC 1300', 'Skills · ~61 million light-years'],
@@ -2217,13 +2406,13 @@ function consoleOpen(on = !body.classList.contains('cn-open')){
   } else cnIn.blur();
 }
 const DESTS = () => Object.keys(EXPLORE).map(k => `<b>${(ALIAS[k]?.[0] || k).replace(/ /g, '')}</b>`).join(' ');
-const STORY_CMD = { story:'intro', hello:'intro', origins:'roots', experience:'log', work:'log', projects:'payloads', skills:'craft', orbit:'home', dissertation:'d1', thesis:'d1', research:'d1', contact:'contact' };
+const STORY_CMD = { story:'intro', hello:'intro', origins:'roots', flagship:'exfil', pipeline:'exfil', exfil:'exfil', experience:'log', work:'log', projects:'payloads', skills:'craft', orbit:'home', dissertation:'d1', thesis:'d1', research:'d1', contact:'contact' };
 function runCmd(raw){
   const line = raw.trim(); say(`<span class="ps">visitor@orbit:~$</span> ${esc(line)}`, 'cmd'); if (!line) return;
   cnHist.push(line); cnH = cnHist.length;
   const [c0, ...rest] = line.split(/\s+/), cmd = c0.toLowerCase(), arg = rest.join(' ');
   if (cmd === 'help' || cmd === '?'){
-    say('<span class="dim">navigate</span>  <b>story</b> <b>origins</b> <b>experience</b> <b>projects</b> <b>skills</b> <b>orbit</b> <b>dissertation</b> <b>contact</b>');
+    say('<span class="dim">navigate</span>  <b>story</b> <b>origins</b> <b>flagship</b> <b>experience</b> <b>projects</b> <b>skills</b> <b>orbit</b> <b>dissertation</b> <b>contact</b>');
     say('<span class="dim">explore</span>   <b>fly</b> &lt;place&gt; (try saturn, iss, webb) · <b>explore</b> · <b>ls</b> · <b>back</b>');
     say('<span class="dim">about</span>     <b>whoami</b> <b>ask</b> &lt;question&gt; <b>email</b> <b>cv</b> <b>pdf</b> <b>github</b> <b>linkedin</b>');
     say('<span class="dim">system</span>    <b>sound</b> on|off <b>clear</b> <b>exit</b>'); return; }
@@ -2239,7 +2428,7 @@ function runCmd(raw){
   if (cmd === 'sound'){ const on = arg ? arg.toLowerCase() === 'on' : !audio.on; setSound(on); say(`Sound ${on ? 'on' : 'off'}.`); return; }
   if (cmd === 'sudo'){ say('<span class="warn">Permission denied.</span> Nice try. This incident will be reported.'); return; }
   if (cmd === 'ping'){ const k = resolvePlace(arg || 'moon'); say(k === 'moon' ? '64 bytes from moon: time=1.28 s (that is the speed of light)' : k === 'sun' ? '64 bytes from sun: time=8 min 20 s' : `64 bytes from ${esc(arg || 'moon')}: time=0.3 ms`); return; }
-  if (cmd === 'nmap' || cmd === 'scan'){ say('Scanning uplink… <span class="ok">0 open ports</span>. The spacecraft is hardened. Type <b>dissertation</b> to see how.'); return; }
+  if (cmd === 'nmap' || cmd === 'scan'){ say('Scanning uplink… <span class="ok">0 open ports</span>. The spacecraft is hardened. Type <b>dissertation</b> to see how, or <b>flagship</b> to watch an API attack get caught.'); return; }
   if (cmd === 'exit' || cmd === 'quit'){ consoleOpen(false); return; }
   if (busy){ say('<span class="warn">In transit.</span> Wait for the ship to arrive, then try again.'); return; }
   if (cmd === 'back'){ if (ex.on){ exitExplore(); say('Returning to the story.'); } else say('You are already on the story path.'); return; }
@@ -2281,10 +2470,10 @@ const KB = [
   a:`<b>Shrivatsa Deshpande</b> is a security engineer working across application security, DevSecOps and space-systems security.<br><br>He holds an <b>MSc in Cyber Security (Software Security)</b> from the University of Bristol, where he graduated with a Distinction, and a <b>B.Tech in Computer Science</b> from VIT Bhopal University. Along the way he completed three internships (two in cybersecurity, one in AI) and earned the <b>Certified Ethical Hacker</b> credential.`,
   f:['What experience does he have?','What was his dissertation about?','What are his main skills?'] },
 { id:'exp', g:'exp', k:'experience^2 work^1.5 worked job^2 jobs internship^2 intern^1.5 career employment industry employer company companies professional history role',
-  a:`Shrivatsa has <b>three internships</b>, about 12+ months in industry:<ul><li><b>AI Intern</b>, Pragmatic Techsoft, Pune · Dec 2024 to Jun 2025</li><li><b>Cybersecurity Intern</b>, The Red Users (remote) · Aug to Sep 2024</li><li><b>Cybersecurity Intern</b>, Intrainz Edu Tech (remote) · Dec 2023 to Feb 2024</li></ul>${SHOW('log')}`,
-  f:['What did he do at Pragmatic Techsoft?','What did he do at The Red Users?','What did he do at Intrainz?'] },
+  a:`Shrivatsa has <b>three internships</b>, about 12+ months in industry, two of them in cybersecurity:<ul><li><b>Cybersecurity Intern</b>, The Red Users (remote) · Aug to Sep 2024: 15 web vulnerabilities fixed, 500+ threats stopped</li><li><b>Cybersecurity Intern</b>, Intrainz Edu Tech (remote) · Dec 2023 to Feb 2024: 15 critical risks mitigated</li><li><b>AI Intern</b>, Pragmatic Techsoft, Pune · Dec 2024 to Jun 2025</li></ul>${SHOW('log')}`,
+  f:['What did he do at The Red Users?','What did he do at Intrainz?','What did he do at Pragmatic Techsoft?'] },
 { id:'pragmatic', g:'exp', k:'pragmatic^3 techsoft^3 ai_intern^2 ai^2.5 artificial_intelligence llm prompt automation automate erp^4 edtech^4 ed_tech^4 eduai^4 eduaihub^4 ai_viz^4 aiviz^4 viz^3 vidya^4 student^2 students^2 model^1.5 odoo^4 gemini^4 openai^4 anthropic^4 claude^3 fal^4 falai^4 elevenlab^4 eleven_lab^4 simli^4 lipsync^4 lip_sync^4 lip^2 avatar^4 voice^2 api_integration^3 integrate^2.5 integrated^2.5 integration^2.5 provider^2',
-  a:`<b>AI Intern at Pragmatic Techsoft, Pune</b> (Dec 2024 to Jun 2025):<ul><li><b>AI models and tools</b>: built with API integrations and prompt workflows; AI automation and real-time data processing cut manual intervention by <b>50%</b>.</li><li><b>ERP</b>: built <b>Odoo models</b> for the company's ERP solutions.</li><li><b>EdTech</b>: built the whole of <b>AI Viz Lab</b> for EduAI Hub, where students explore AI hands-on, including every tool: music generation, image-to-video, a code helper, a language tutor, text-to-image, and <b>Vidya</b>, a talking AI tutor. He integrated APIs from <b>Gemini</b>, <b>OpenAI</b>, <b>Anthropic</b> and <b>fal.ai</b>, used <b>ElevenLabs</b> for Vidya's voice and <b>Simli</b> for the avatar's lip-sync. <a href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See it</a></li></ul>${SHOW('aipune')}`,
+  a:`<b>AI Intern at Pragmatic Techsoft, Pune</b> (Dec 2024 to Jun 2025):<ul><li><b>AI models and tools</b>: built with API integrations and prompt workflows; AI automation and real-time data processing cut manual intervention by <b>50%</b>.</li><li><b>ERP</b>: built <b>Odoo models</b> for the company's ERP solutions.</li><li><b>EdTech</b>: built the whole of <b>AI Viz Lab</b> for EduAI Hub, where students explore AI hands-on, including every tool: music generation, image-to-video, a code helper, a language tutor, text-to-image, and <b>Vidya</b>, a talking AI tutor. He integrated APIs from <b>Gemini</b>, <b>OpenAI</b>, <b>Anthropic</b> and <b>fal.ai</b>, used <b>ElevenLabs</b> for Vidya's voice and <b>Simli</b> for the avatar's lip-sync. <a href="https://eduaihub.in/vidya-hub-2/#aiviz" target="_blank" rel="noopener">See it</a></li></ul>${SHOW('roots')}`,
   f:['What did he do at The Red Users?','What projects has he built?'] },
 { id:'redusers', g:'exp', k:'red^2 red_user^3 redusers^3 web_vulnerability web_application',
   a:`<b>Cybersecurity Intern at The Red Users</b> (remote, Aug to Sep 2024):<ul><li>Found and resolved <b>15 web vulnerabilities</b>, reducing the attack surface by 30%.</li><li>Implemented intrusion detection that prevented <b>500+ web threats</b>.</li><li>Ran incident-response protocols, cutting average downtime and breach impact by 75%.</li></ul>`,
@@ -2335,11 +2524,11 @@ const KB = [
   f:['Which security tools does he use?','What certifications does he have?'] },
 /* ---------------- projects ---------------- */
 { id:'projects', g:'proj', k:'project^3 projects built^2 build portfolio side_project github^1.5 made create created',
-  a:`Highlights:<ul><li><b>Data Exfiltration Detection Pipeline</b>: API security lab for BOLA/IDOR and rule-based exfiltration detection.</li><li><b>AWS Secure IaC Platform</b>: hardened AWS in Terraform with Checkov/Trivy gates.</li><li><b>SSA-LAB</b>: buffer overflows, memory safety and access control.</li><li><b>Password Manager</b>: SHA-256-based vault with a Tkinter GUI.</li><li><b>Podcast Plus</b>: streaming app with recommendations.</li></ul>And his MSc dissertation on small-satellite security.${SHOW('payloads')}`,
+  a:`Highlights:<ul><li><b>Data Exfiltration Detection Pipeline</b> (his flagship): an API security lab that attacks a customer-records API with BOLA/IDOR, detects the theft with three log rules, and blocks it with ownership checks.</li><li><b>AWS Secure IaC Platform</b>: hardened AWS in Terraform with Checkov/Trivy gates.</li><li><b>SSA-LAB</b>: buffer overflows, memory safety and access control.</li><li><b>Password Manager</b>: SHA-256-based vault with a Tkinter GUI.</li><li><b>Podcast Plus</b>: streaming app with recommendations.</li></ul>And his MSc dissertation on small-satellite security.${SHOW('exfil', 'Show me the flagship project')}`,
   f:['Tell me about the data exfiltration project','Tell me about the AWS Secure IaC Platform','What was his dissertation about?'] },
-{ id:'exfil', g:'proj', k:'exfiltration^4 exfil^4 bola^4 idor^4 broken_object^3 api_security^2 api^1.5 harvesting',
-  a:`<b>Data Exfiltration Detection Pipeline</b> (FastAPI): a controlled lab that simulates API-based data exfiltration and <b>Broken Object Level Authorization (BOLA/IDOR)</b>. It contrasts vulnerable and secure API behaviour and applies rule-based detection to spot and block multi-user data harvesting. 1,000+ calls simulated, 100% of IDOR attempts blocked, mapped to OWASP API1, API5 and API8. <a href="${GH}/data-exfiltration-detection-pipeline" target="_blank" rel="noopener">View on GitHub</a>`,
-  f:['Tell me about the AWS Secure IaC Platform','What are his main skills?'] },
+{ id:'exfil', g:'proj', k:'exfiltration^4 exfil^4 bola^4 idor^4 broken_object^3 api_security^2 api^1.5 harvesting flagship^4 pipeline^3 detection_pipeline^4 dashboard^2 tableau^3 fastapi^1.5',
+  a:`<b>Data Exfiltration Detection Pipeline</b>, his flagship project: a team lab that simulates API-based data theft against a FastAPI customer-records service.<ul><li><b>Attack:</b> Broken Object Level Authorization (OWASP API1). Changing the record ID let a user read customers they don't own; bulk and repeated exports pulled data out at scale.</li><li><b>Detect:</b> every access and export is logged, and three rules flag high-volume exports, repeated exports and denied access.</li><li><b>Fix:</b> a secure mode enforces ownership checks. Unauthorised reads went from <b>15 of 15 allowed</b> to <b>15 of 15 blocked</b>.</li></ul>He built the FastAPI backend, the synthetic data and seeding, the attack scripts, the detection rules and reporting, and the tests. There's a <a href="https://data-exfiltration-detection-pipelin.vercel.app" target="_blank" rel="noopener">live dashboard</a> and the <a href="${GH}/Data-Exfiltration-Detection-Pipeline" target="_blank" rel="noopener">code on GitHub</a>.${SHOW('exfil')}`,
+  f:['Tell me about the AWS Secure IaC Platform','What did he do at The Red Users?'] },
 { id:'iac', g:'proj', k:'iac^3 secure_iac^4 aws_secure^4 platform^2 imdsv2^3 ebs^2 nginx^2 ec2 s3 terraform^1.5 checkov^1.5',
   a:`<b>AWS Secure IaC Platform</b>: Terraform-built AWS (VPC, EC2 Ubuntu + Nginx, S3, IAM) hardened with <b>IMDSv2 enforced</b>, <b>EBS encryption</b> and <b>least-privilege IAM</b>. A GitHub Actions pipeline runs <b>Checkov</b> and <b>Trivy</b> (54 of 65 Checkov checks pass), and a security design document covers the threat model, scanner remediation and the trade-offs he chose to keep, such as public HTTP for the demo app. <a href="${GH}/aws-secure-iac-platform" target="_blank" rel="noopener">View on GitHub</a>`,
   f:['Tell me about the data exfiltration project','What cloud experience does he have?'] },
@@ -2555,7 +2744,7 @@ async function go(target){
   busy = true; body.classList.add('moving'); $('#st').textContent = 'In transit';
   clearInterval(loopTimer); loopTimer = null;
   const from = cur >= 0 ? CH[cur] : null, to = CH[target];
-  hidePanel();
+  hidePanel(); stopDemo(); xd.manual = null;
   const st = STATIONS[to.st];
   {
     let est;
@@ -2708,7 +2897,7 @@ const COSMOS_HOT = [
   { o:galaxies.g2, k:'Waypoint 05 · ~31 million light-years', title:'Whirlpool Galaxy · M51', note:'A grand-design spiral, its arms stirred up by the small companion galaxy NGC 5195.', go:'payloads', ex:'m51' },
   { o:galaxies.g3, k:'Waypoint 06 · ~61 million light-years', title:'Barred spiral · NGC 1300', note:'A straight bar of stars funnels gas toward the core. The Milky Way has a bar too.', go:'craft', ex:'n1300' },
   { o:galaxies.g4, k:'~31 million light-years', title:'Sombrero Galaxy · M104', note:'A brilliant core wrapped in a dark lane of dust, seen almost edge-on.' },
-  { o:galaxies.m101, k:'~21 million light-years', title:'Pinwheel Galaxy · M101', note:'A face-on spiral about 170,000 light-years across, much wider than the Milky Way.', ex:'m101' },
+  { o:galaxies.m101, k:'Waypoint 03 · ~21 million light-years', title:'Pinwheel Galaxy · M101', note:'A face-on spiral about 170,000 light-years across, much wider than the Milky Way.', go:'exfil', ex:'m101' },
   { o:nebula, r:520, k:'Star-forming region', title:'Emission nebula', note:'Hydrogen glowing pink around newborn stars.' },
   { o:galaxies.mw, k:'Home galaxy', title:'The Milky Way', note:'100 to 400 billion stars, and one small blue planet.', go:'roots', ex:'mw' },
   { o:blackHole, r:650, k:'Deep field', title:'Black hole', note:'Gravity bends light: the ring above and below the shadow is the far side of its glowing disk.' }
