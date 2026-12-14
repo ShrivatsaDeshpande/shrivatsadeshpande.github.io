@@ -1366,7 +1366,7 @@ const SUN = V(1, .22, -.35).normalize();
 const TEX = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/';
 function tex(name, srgb = true){
   const t = texLoader.load(TEX + name, undefined, undefined, () => console.warn('texture failed', name));
-  if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 const tNormal = tex('earth_normal_2048.jpg', false), tDay = tex('earth_atmos_2048.jpg'), tNight = tex('earth_lights_2048.png'), tSpec = tex('earth_specular_2048.jpg', false), tClouds = tex('earth_clouds_1024.png'), tMoon = tex('moon_1024.jpg');
 
@@ -2789,7 +2789,7 @@ async function go(target){
     await fly(st, 4.6, { warp:1.1, arc:1000, ease:'out', shape:'out' });
   }
   endTransit(); goFresh = false;
-  cur = target; applyFx(to); renderPanel(to); updateChrome(target);
+  cur = target; applyFx(to); renderPanel(to); updateChrome(target); perf.quietUntil = performance.now() + 2000;
   showPanel(); audio.arrive(); audio.render(inner.children.length); chapterSounds(to);
   body.classList.remove('moving'); $('#st').textContent = 'Holding';
   busy = false;
@@ -3024,7 +3024,9 @@ const clock = new THREE.Clock(); let time = 0;
 const tmp = V(0,0,0), tmp2 = V(0,0,0), gsW = V(0,0,0), right = V(0,0,0), upv = V(0,0,0);
 /* ---------- post-processing ---------- */
 const smoothstep = (a, b, x) => { const t = clamp((x - a)/(b - a), 0, 1); return t*t*(3 - 2*t); };
-const PPR = Math.min(PR, MOBILE ? 1.25 : 1.5, Math.max(1, Math.sqrt((MOBILE ? 1.2e6 : 3.6e6)/(innerWidth*innerHeight)))), WT = MOBILE ? 5 : 8, BD = MOBILE ? 3 : 2;
+// pixel budget per frame: Earth close-ups judder on an M1 above ~2.5 million pixels
+const budgetPR = () => Math.min(PR, MOBILE ? 1.25 : 1.5, Math.max(.9, Math.sqrt((MOBILE ? 1.2e6 : 2.4e6)/(innerWidth*innerHeight))));
+let PPR = budgetPR(); const WT = MOBILE ? 5 : 8, BD = MOBILE ? 3 : 2;
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth*PPR, innerHeight*PPR, { type:THREE.HalfFloatType }));
 renderer.setPixelRatio(PPR); renderer.setSize(innerWidth, innerHeight); // the screen canvas matches the effect buffers
 composer.setPixelRatio(PPR); composer.setSize(innerWidth, innerHeight);
@@ -3067,9 +3069,11 @@ const finalPass = new ShaderPass({
 });
 composer.addPass(finalPass); // last pass draws straight to the screen with tone mapping + sRGB (no separate output pass)
 const sunW = new THREE.Vector3(), sunNdc = new THREE.Vector3(); let flareAmt = 0;
-const QUALITY = MOBILE ? [.75, 1, PPR] : [1, 1.25, PPR]; const perf = { acc:0, n:0, level:2 };
+const qualityLevels = () => MOBILE ? [.75, 1, PPR] : [Math.max(.9, PPR*.8), Math.max(.95, PPR*.9), PPR];
+let QUALITY = qualityLevels(); const perf = { acc:0, n:0, slow:0, strikes:0, quietUntil:0, level:2 };
 function setQuality(l){ perf.level = l; const q = Math.min(QUALITY[l], PPR); if (Math.abs(q - renderer.getPixelRatio()) < .01) return; renderer.setPixelRatio(q); renderer.setSize(W, H); composer.setPixelRatio(q); composer.setSize(W, H); }
-addEventListener('resize', () => { finalPass.uniforms.uAspect.value = innerWidth/innerHeight; });
+addEventListener('resize', () => { finalPass.uniforms.uAspect.value = innerWidth/innerHeight;
+  const p = budgetPR(); if (Math.abs(p - PPR) > .01 && !perf.lock){ PPR = p; QUALITY = qualityLevels(); setQuality(perf.level); } });
 
 
 // ---------- performance readout: only with ?perf in the address ----------
@@ -3127,13 +3131,16 @@ function frame(now){
   const dt = Math.min(frame.vs && Math.abs(raw - frame.vs) < frame.vs*.35 ? frame.vs : raw, .05); time += dt;
   tickTransit();
   // adaptive quality: step resolution down if frames are consistently slow
-  perf.acc += raw; perf.n++;
+  perf.acc += raw; perf.n++; if (frame.vs && raw > Math.max(frame.vs*1.45, .022) && raw < .25) perf.slow++;
   // only while the gate is up (after warm-up) or while parked at a stop: resizing buffers mid-flight causes a visible hitch
-  if (perf.acc > 2.5 && perf.lock){ perf.acc = 0; perf.n = 0; }
+  if (perf.acc > 2.5 && perf.lock){ perf.acc = 0; perf.n = 0; perf.slow = 0; }
   if (perf.acc > 2.5){ const avg = perf.acc/perf.n, calm = started ? !travel && !busy : !$('#go-quiet').disabled;
-    if (calm && avg > 1/38 && avg < .4 && perf.level > 0) setQuality(perf.level - 1);
+    // step down only for a slow average, or judder that lasts two windows running (not a one-off arrival hitch)
+    const judder = calm && performance.now() > perf.quietUntil && perf.slow > perf.n*.04;
+    perf.strikes = judder ? perf.strikes + 1 : 0;
+    if (calm && avg < .4 && perf.level > 0 && (avg > 1/38 || perf.strikes >= 2)){ setQuality(perf.level - 1); perf.strikes = 0; }
     else if (MOBILE && calm && started && avg > 1/30 && avg < .4 && perf.level === 0 && bloom.enabled) bloom.enabled = false; // last resort on weak phones
-    perf.acc = 0; perf.n = 0; }
+    perf.acc = 0; perf.n = 0; perf.slow = 0; }
   let warpGoal = 0;
   if (travel){
     if (travelFollow){ const c = travelFollow(); travel.l1.copy(c); travel.p1.copy(c).add(travelOff); if (travel.sphere) travel.q.setFromUnitVectors(travel.p0.clone().normalize(), travel.p1.clone().normalize()); }
