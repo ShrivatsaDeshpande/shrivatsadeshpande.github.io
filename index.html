@@ -12,9 +12,9 @@
 <meta property="og:title" content="Shrivatsa Deshpande — Security Engineer">
 <meta property="og:description" content="Application security, DevSecOps and small-satellite cybersecurity, told as a journey across the universe.">
 <meta property="og:image" content="https://www.shrivatsa.co.uk/assets/images/logo.png">
-<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -546,6 +546,11 @@ html.soc #soc-line b{color:var(--accent)}
 .mail.sent .cp{opacity:1;color:var(--green);border-color:var(--green)} .mail.sent .ic-copy{opacity:0;transform:scale(.6)} .mail.sent .ic-ok{opacity:1;transform:none}
 .uplink a.mail.sent:hover .cp{color:#0b7a46;border-color:#0b7a46}
 .uplink a.mail:hover .craft{color:#05070c}
+.priv-open{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}.priv-open:hover{color:var(--ink)}
+.gate-fine{margin-top:26px;font:400 12px/1.6 var(--sans);color:var(--dim)}
+#priv{color-scheme:dark;scrollbar-width:thin;margin:auto;width:min(600px,calc(100vw - 32px));max-height:min(80vh,760px);overflow:auto;overscroll-behavior:contain;padding:28px 30px;border:1px solid var(--line2);border-radius:16px;background:#080b14;color:var(--dim);font:400 15px/1.6 var(--sans)}
+#priv::backdrop{background:rgba(2,3,10,.72)}#priv,#priv *{cursor:auto}#priv button,#priv a{cursor:pointer}
+#priv h2{outline:none;font:500 24px/1.2 var(--sans);color:var(--ink);margin:0 0 12px}#priv h3{font:600 14px/1.4 var(--sans);color:var(--ink);margin:18px 0 4px}#priv p{margin:0}#priv ul{margin:0;padding-left:20px}#priv li{margin:3px 0}#priv a,#priv b{color:var(--ink)}#priv .btn{margin-top:22px}
 #toast{position:fixed;left:50%;bottom:28px;z-index:300;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;
   background:rgba(6,10,18,.92);border:1px solid var(--line2);font:400 12.5px/1 var(--mono);color:var(--ink);transition:opacity .3s var(--ease),transform .4s var(--ease)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -656,13 +661,32 @@ body:not(.started) .ask-launch{opacity:0;pointer-events:none}
       <div class="ld-word" aria-hidden="true"><span class="o">Ready for departure</span><span class="f" id="ld-f">Ready for departure</span></div>
       <div class="ld-meta"><b id="ld-p">0%</b><span id="ld-t">Charting the universe</span></div>
     </div>
+    <div class="gate-fine">Visits are logged, without cookies. <button type="button" class="priv-open">Privacy note</button></div>
   </div>
 </div>
+
+<dialog id="priv" aria-labelledby="priv-t">
+  <h2 id="priv-t" tabindex="-1" autofocus>Privacy note</h2>
+  <p>I like to know when someone visits this portfolio, so each visit sends me, Shrivatsa Deshpande, a private email.</p>
+  <h3>What it includes</h3>
+  <ul>
+    <li>The time, your approximate city and country, and the name of your network (often just your internet provider).</li>
+    <li>Your type of browser and device, and the site or personal link that brought you here.</li>
+    <li>The stops you viewed, whether you opened my CV, dissertation or other links, and how long you stayed.</li>
+  </ul>
+  <h3>What it doesn't</h3>
+  <p>No cookies, no advertising and no tracking on other sites. I don't store your IP address, and nothing you type to the assistant is sent anywhere.</p>
+  <h3>How it's handled</h3>
+  <p>I rely on legitimate interests: knowing whether my job applications and portfolio get seen. Vercel hosts the site. Resend delivers the email to my inbox. RIPE NCC looks up the network name from a shortened address that doesn't include your full IP. Google Fonts, jsDelivr and Wikimedia deliver fonts, code and images, so they see your IP address as any website host does. I delete the emails within 6 months.</p>
+  <h3>Your choices</h3>
+  <p>Browsers that send the <b>Global Privacy Control</b> signal are never logged. To object, or to ask for a copy or deletion, email <b>shrivatsadeshpande11@gmail.com</b>. You can also complain to the UK's Information Commissioner (ico.org.uk).</p>
+  <button type="button" class="btn solid" id="priv-x">Close</button>
+</dialog>
 
 <noscript><div style="position:fixed;inset:0;z-index:200;background:#02030a;color:#edf0f5;padding:40px;font-family:sans-serif">
   <h1>Shrivatsa Deshpande</h1><p>Application security, DevSecOps and small-satellite cybersecurity · MSc Cyber Security, University of Bristol.</p>
   <p><a href="mailto:shrivatsadeshpande11@gmail.com">shrivatsadeshpande11@gmail.com</a> · <a href="https://www.linkedin.com/in/shrivatsa-deshpande11/">LinkedIn</a> · <a href="https://github.com/ShrivatsaDeshpande">GitHub</a></p>
-  <p><a href="assets/docs/Shrivatsa_Deshpande_CV.pdf" download>Download CV (PDF)</a> · <a href="assets/docs/Shrivatsa_Deshpande_MSc_Dissertation.pdf" download>Download MSc dissertation (PDF)</a></p></div></noscript>
+  <p><a href="/assets/docs/Shrivatsa_Deshpande_CV.pdf" download>Download CV (PDF)</a> · <a href="/assets/docs/Shrivatsa_Deshpande_MSc_Dissertation.pdf" download>Download MSc dissertation (PDF)</a></p></div></noscript>
 
 <script type="module">
 import * as THREE from 'three';
@@ -677,8 +701,38 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 // mission-control theme (class set on <html>)
 const SOC = document.documentElement.classList.contains('soc');
 const CONTACT_EMAIL = 'shrivatsadeshpande11@gmail.com';
-const CV_PDF = 'assets/docs/Shrivatsa_Deshpande_CV.pdf';
-const THESIS_PDF = 'assets/docs/Shrivatsa_Deshpande_MSc_Dissertation.pdf';
+const CV_PDF = '/assets/docs/Shrivatsa_Deshpande_CV.pdf';
+const THESIS_PDF = '/assets/docs/Shrivatsa_Deshpande_MSc_Dissertation.pdf';
+
+/* ---------- private visit log: emails me when someone arrives and when they leave (see /api/visit and the privacy note) ----------
+   No cookies. Nothing is sent before the first real mouse, touch or key input, so link scanners don't count.
+   Off for browsers that send Global Privacy Control, and for my own (open /?me once; /?me=off turns it back on). */
+const visit = (() => {
+  const t0 = performance.now(), stops = [], did = []; let ticket = '', sent = '', n = 0, shown = 0, since = document.hidden ? 0 : t0;
+  const link = location.pathname.match(/^\/for\/([a-z0-9][a-z0-9-]{0,39})\/?$/i)?.[1] || history.state?.link || '';
+  if (location.pathname.startsWith('/for/')) history.replaceState({ link }, '', '/'); // tidy address bar; survives a reload
+  const me = new URLSearchParams(location.search).get('me'); let mine = false;
+  try { if (me === 'off') localStorage.removeItem('visit-log-me'); else if (me !== null) localStorage.setItem('visit-log-me', '1'); mine = !!localStorage.getItem('visit-log-me'); } catch {}
+  const on = !mine && !navigator.webdriver && !navigator.globalPrivacyControl;
+  const post = (o, keepalive) => fetch('/api/visit', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(o), keepalive });
+  const update = () => { if (!ticket || n > 1) return; // two summaries at most
+    const secs = Math.round((shown + (since ? performance.now() - since : 0))/1000), what = [stops, did, Math.floor(secs/60)].join('|');
+    if (what === sent) return; sent = what; // only when there is something new to say
+    post({ ticket, n:++n, stops, did, secs }, true).catch(() => {}); };
+  if (on){
+    const EV = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+    const first = async e => { if (!e.isTrusted) return; for (const n of EV) removeEventListener(n, first, true);
+      let ref = ''; try { ref = new URL(document.referrer).host; } catch {} if (ref === location.host) ref = '';
+      try { const r = await post({ link, ref }, true); if (r.status === 200) ticket = (await r.json()).ticket || ''; if (document.hidden) update(); } catch {} };
+    for (const n of EV) addEventListener(n, first, { capture:true, passive:true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden){ if (since) shown += performance.now() - since; since = 0; update(); } else since = performance.now(); });
+    addEventListener('pagehide', update);
+    addEventListener('click', e => { const u = e.target.closest?.('a[href]')?.getAttribute('href'); if (!u) return;
+      const k = u.endsWith(CV_PDF) ? 'cv' : u.endsWith(THESIS_PDF) ? 'thesis' : u.startsWith('mailto:') ? 'email' : u.includes('linkedin.com') ? 'linkedin' : u.includes('github.com') ? 'github' : u.includes('.vercel.app') ? 'demo' : '';
+      if (k && !did.includes(k)) did.push(k); }, true);
+  }
+  return { me, stop: id => { if (on && !stops.includes(id)) stops.push(id); } };
+})();
 
 /* =====================================================================
    STORY — main chapters + the dissertation (opened only on request)
@@ -844,7 +898,7 @@ const CH = [
   html:`<p class="kicker">Waypoint 08 · Sunrise</p>
   <h2 class="title">Open a <em>channel.</em></h2>
   <p class="lead">Need someone to secure your APIs, pipelines or cloud, or to think hard about spacecraft? Send a transmission.</p>
-  <p class="note">This site practises what it preaches: a strict Content Security Policy, HSTS and a <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
+  <p class="note">This site practises what it preaches: a strict Content Security Policy, HSTS and a <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>. Visits are logged without cookies: <button type="button" class="priv-open">privacy note</button>.</p>
   <div class="uplink">
     ${emailCard}
     <a href="${LI}" target="_blank" rel="noopener"><span><small>LinkedIn</small><b>shrivatsa-deshpande11</b></span><span>↗</span></a>
@@ -2215,7 +2269,7 @@ function nextOf(i){
   return i + 1;
 }
 function updateChrome(i){
-  const ch = CH[i];
+  const ch = CH[i]; visit.stop(ch.id);
   const soc = SOC && socStatus(ch);
   document.documentElement.style.setProperty('--accent', soc ? SOC_COL[soc[1]] : ch.accent);
   if (soc) $('#soc-th').textContent = soc[1] === 'r' ? 'severe' : 'low';
@@ -3348,6 +3402,12 @@ requestAnimationFrame(frame);
 const toastEl = document.createElement('div'); toastEl.id = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
 let toastT = 0;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2200); }
+if (visit.me !== null) toast(visit.me === 'off' ? 'Your visits are logged again in this browser' : 'Your visits are no longer logged in this browser');
+{ const dlg = $('#priv');
+  document.addEventListener('click', e => { if (e.target.closest('.priv-open')) dlg.showModal(); });
+  $('#priv-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  for (const n of ['keydown', 'wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown']) dlg.addEventListener(n, e => e.stopPropagation(), { passive:true }); } // the journey must not move behind it
 async function copyText(t){
   try { await Promise.race([navigator.clipboard.writeText(t), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 500))]); return true; }
   catch (e) { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
